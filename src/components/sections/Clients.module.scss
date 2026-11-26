@@ -1,0 +1,121 @@
+.clients {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #060711;
+  background-image: url('/images/bg-image.png');
+  background-position: left 54%;
+  background-repeat: no-repeat;
+  background-size: 50% auto;
+  color: #f7f7ff;
+}
+
+.inner {
+  width: min(100%, 1520px);
+  margin: 0 auto;
+  padding: clamp(42px, 5vw, 68px) clamp(18px, 3vw, 42px) clamp(48px, 6vw, 78px);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(24px, 2.7vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+
+  span {
+    color: #7956ff;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(28px, 4vw, 54px) clamp(16px, 3vw, 42px);
+  margin: clamp(42px, 5vw, 68px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logoCell {
+  display: grid;
+  min-width: 0;
+  min-height: 44px;
+  place-items: center;
+
+  img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 190px);
+    max-height: 48px;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .clients {
+    background-position: left center;
+  }
+
+  .inner {
+    padding: 44px 24px 56px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 34px 20px;
+    margin-top: 40px;
+  }
+
+  .logoCell img {
+    max-width: min(100%, 170px);
+    max-height: 44px;
+  }
+}
+
+@media (max-width: 620px) {
+  .clients {
+    background-position: left center;
+    background-size: auto 50%;
+  }
+
+  .inner {
+    padding: 34px 12px 40px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 5px;
+    margin-top: 24px;
+  }
+
+  .logoCell {
+    min-height: 26px;
+  }
+
+  .logoCell img {
+    max-width: min(100%, 74px);
+    max-height: 25px;
+  }
+
+  .logoCell:nth-child(4) { order: 4; }
+  .logoCell:nth-child(5) { order: 5; }
+  .logoCell:nth-child(6) { order: 7; }
+  .logoCell:nth-child(7) { order: 8; }
+  .logoCell:nth-child(8) { order: 13; }
+  .logoCell:nth-child(9) { order: 15; }
+  .logoCell:nth-child(10) { order: 10; }
+  .logoCell:nth-child(11) { order: 14; }
+  .logoCell:nth-child(12) { order: 16; }
+  .logoCell:nth-child(13) { order: 9; }
+  .logoCell:nth-child(14) { order: 11; }
+  .logoCell:nth-child(15) { order: 12; }
+  .logoCell:nth-child(16) { order: 6; }
+}

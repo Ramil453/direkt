@@ -1,0 +1,31 @@
+# зависимости
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# сборка Next.js
+/.next/
+/out/
+
+# продакшен
+/build
+
+# окружение (в Git не попадает, шаблон лежит в .env.example)
+.env*
+!.env.example
+
+# логи
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# служебные файлы macOS и IDE
+.DS_Store
+.idea
+.vscode
+
+# Vercel и типы
+.vercel
+*.tsbuildinfo
+next-env.d.ts

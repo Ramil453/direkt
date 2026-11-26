@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "slug": "bitrix-summer-discount",
+    "title": "Битрикс: скидки до 40% на Битрикс24 и 1С-Битрикс — акция «Лето с выгодой» до 31 августа 2025",
+    "category": "Бизнес",
+    "publishedAt": "07.08.2025",
+    "blocks": []
+  },
+  {
+    "id": 2,
+    "slug": "ai-search-site-architecture",
+    "title": "Архитектура сайта для ИИ-поиска: как создать сайт под нейропоиск",
+    "category": "Технологии",
+    "publishedAt": "31.07.2025",
+    "blocks": []
+  },
+  {
+    "id": 3,
+    "slug": "content-for-ai-search",
+    "title": "Как подготовить контент к поиску с искусственным интеллектом",
+    "category": "Будущее",
+    "publishedAt": "31.07.2025",
+    "blocks": []
+  },
+  {
+    "id": 4,
+    "slug": "site-structure-for-neural-search",
+    "title": "Нейропоиск и структура сайта: практические рекомендации",
+    "category": "Гайды",
+    "publishedAt": "31.07.2025",
+    "blocks": []
+  }
+]

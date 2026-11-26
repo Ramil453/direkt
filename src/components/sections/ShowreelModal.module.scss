@@ -1,0 +1,97 @@
+.dialog {
+  width: min(92vw, 1100px);
+  max-width: none;
+  max-height: calc(100svh - 40px);
+  padding: 0;
+  overflow: visible;
+  border: 1px solid rgb(180 190 216 / 32%);
+  border-radius: 12px;
+  background: #070811;
+  color: #fff;
+
+  &::backdrop {
+    background: rgb(2 3 9 / 84%);
+    backdrop-filter: blur(5px);
+  }
+}
+
+.panel {
+  position: relative;
+  padding: 0;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #111528, #070811 65%);
+  box-shadow: 0 24px 90px rgb(0 0 0 / 55%);
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 12px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 50%;
+  background: #111528;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+
+  &:hover,
+  &:focus-visible {
+    background: #5142d9;
+    transform: scale(1.05);
+  }
+
+  span {
+    position: absolute;
+    width: 17px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+
+  span + span {
+    transform: rotate(-45deg);
+  }
+}
+
+.player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000;
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .dialog {
+    width: calc(100vw - 24px);
+    max-height: calc(100svh - 32px);
+    border-radius: 8px;
+  }
+
+  .close {
+    top: 7px;
+    right: 7px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close {
+    transition: none;
+  }
+}

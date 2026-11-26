@@ -1,0 +1,15 @@
+@use 'sass:map';
+
+// Брейкпоинты mobile-first. Значения уточним по макету
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+@mixin up($key) {
+  @media (min-width: map.get($breakpoints, $key)) {
+    @content;
+  }
+}

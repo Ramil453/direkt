@@ -1,0 +1,46 @@
+.arrow {
+  display: inline-flex;
+  width: 13px;
+  height: 19px;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  transition: transform 160ms ease;
+}
+
+.segment {
+  display: block;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+
+  & + & {
+    margin-top: -7px;
+  }
+}
+
+.left {
+  transform: rotate(90deg);
+}
+
+.right {
+  transform: rotate(-90deg);
+}
+
+.heroSize {
+  width: 18px;
+  height: 26px;
+
+  .segment {
+    width: 18px;
+    height: 18px;
+
+    & + & {
+      margin-top: -10px;
+    }
+  }
+}

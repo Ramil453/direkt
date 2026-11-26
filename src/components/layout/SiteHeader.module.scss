@@ -1,0 +1,147 @@
+.header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.brandLogo {
+  display: block;
+  width: clamp(140px, 14vw, 180px);
+  height: auto;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(16px, 3.1vw, 46px);
+
+  a {
+    color: rgb(255 255 255 / 76%);
+    font-size: 14px;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: #fff;
+  }
+}
+
+.menuToggle,
+.mobileNavigation {
+  display: none;
+}
+
+.mobileNavigationOpen {
+  display: grid;
+}
+
+@media (max-width: 700px) {
+  .header {
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .navigation {
+    display: none;
+  }
+
+  .menuToggle {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-left: auto;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+
+    span {
+      width: 27px;
+      height: 2px;
+      background: #fff;
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+
+    &:focus-visible {
+      outline: 1px solid rgb(255 255 255 / 70%);
+      outline-offset: 2px;
+    }
+  }
+
+  .mobileNavigation {
+    position: absolute;
+    z-index: 3;
+    top: calc(100% + 10px);
+    right: 0;
+    left: 0;
+    display: none;
+    gap: 0;
+    padding: 8px 14px;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 8px;
+    background: rgb(7 8 17 / 96%);
+    box-shadow: 0 16px 35px rgb(0 0 0 / 35%);
+
+    a {
+      padding: 12px 4px;
+      border-bottom: 1px solid rgb(255 255 255 / 10%);
+      color: #fff;
+      font-size: 15px;
+      text-decoration: none;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      &:focus-visible {
+        color: #b7a5ff;
+      }
+    }
+  }
+
+  .mobileNavigationOpen {
+    display: grid;
+  }
+
+  .menuToggle[aria-expanded='true'] {
+    span:first-child {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:last-child {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation a,
+  .menuToggle span {
+    transition: none;
+  }
+}

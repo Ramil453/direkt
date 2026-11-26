@@ -1,0 +1,151 @@
+
+.contacts {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgb(255 255 255 / 73%);
+  font-size: 12px;
+
+  > a {
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  > a:hover,
+  > a:focus-visible {
+    color: #843BF5;
+  }
+}
+
+.chatWrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chatLabel {
+  padding: 9px 14px;
+  border: 1px solid rgb(255 255 255 / 27%);
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.chatLabel:hover,
+.chatLabel:focus-visible {
+  color: #843BF5;
+  border-color: #843BF5;
+}
+
+.chatLinks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    max-width 0.35s ease,
+    opacity 0.3s ease,
+    transform 0.35s ease,
+    visibility 0.35s ease;
+}
+
+.chatLinksOpen {
+  max-width: 140px;
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.chatLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgb(255 255 255 / 27%);
+  border-radius: 9px;
+  color: inherit;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.chatLinks a:hover,
+.chatLinks a:focus-visible {
+  color: #843BF5;
+  border-color: #843BF5;
+}
+
+.socialIcon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.whatsappIcon {
+  width: 23px;
+  height: 23px;
+}
+
+.chatIcon {
+  width: 16px;
+  height: 15px;
+  flex-shrink: 0;
+  color: inherit;
+  transition: color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chatLinks,
+  .chatLinks a,
+  .chatLabel,
+  .contacts > a {
+    transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .contacts {
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    max-width: none;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .contacts {
+    font-size: 10px;
+  }
+}
+
+.footerContacts {
+  @media (max-width: 380px) {
+    > a[href^='mailto:'],
+    .chatWrapper {
+      display: none;
+    }
+  }
+}
