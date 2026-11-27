@@ -1,0 +1,119 @@
+@use './shared' as *;
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(36px, 5vw, 76px);
+  background: $page-bg;
+  color: #f7f7ff;
+}
+
+.inner {
+  @include container;
+}
+
+.title {
+  @include section-title;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 26%);
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
+  margin-top: clamp(20px, 3vw, 44px);
+}
+
+.text {
+  max-width: 62ch;
+  font-size: clamp(15px, 1.5vw, 24px);
+  line-height: 1.4;
+
+  p {
+    margin: 0 0 clamp(18px, 2.4vw, 36px);
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(14px, 2vw, 26px);
+}
+
+.mascot {
+  width: clamp(130px, 13vw, 200px);
+  height: auto;
+  margin-inline: auto;
+}
+
+.action {
+  @include gradient-button(52px, clamp(16px, 1.3vw, 20px));
+}
+
+.blob {
+  position: absolute;
+  z-index: -1;
+  top: 20px;
+  right: -110px;
+  width: 320px;
+  height: auto;
+  opacity: 0.85;
+  pointer-events: none;
+  @include mobile-only;
+}
+
+.desktopOnly {
+  @include desktop-only;
+}
+
+.mobileOnly {
+  @include mobile-only(inline);
+}
+
+// Мобильный макет: без маскота, кнопка на всю ширину под текстом
+@include mobile {
+  .section {
+    padding-top: 72px;
+    padding-bottom: 8px;
+    background: $mobile-bg;
+  }
+
+  .inner {
+    width: calc(100% - 32px);
+  }
+
+  .title {
+    max-width: 10ch;
+    font-size: 30px;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 32px;
+  }
+
+  .text {
+    font-size: 16px;
+    line-height: 1.4;
+
+    p {
+      margin-bottom: 24px;
+    }
+  }
+
+  .mascot {
+    display: none;
+  }
+
+  .action {
+    min-height: 46px;
+    font-size: 18px;
+  }
+}

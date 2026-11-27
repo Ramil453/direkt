@@ -1,0 +1,206 @@
+@use './shared' as *;
+
+.section {
+  margin-top: clamp(32px, 4.4vw, 64px);
+  padding-top: clamp(18px, 2.4vw, 32px);
+  border-top: 1px solid rgb(255 255 255 / 14%);
+  background: $page-bg;
+  color: #f7f7ff;
+}
+
+.inner {
+  @include container;
+}
+
+.title {
+  @include section-title;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+  margin: clamp(20px, 3.4vw, 52px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  @include surface-card;
+  border-color: rgb(255 255 255 / 75%);
+}
+
+.featured {
+  @include glow-card;
+  border-color: rgb(255 255 255 / 75%);
+}
+
+.figure {
+  position: relative;
+  display: flex;
+  min-height: clamp(160px, 15vw, 240px);
+  flex-direction: column;
+  margin: 0;
+  padding: clamp(14px, 1.6vw, 24px) clamp(16px, 2vw, 28px);
+}
+
+.tag {
+  position: absolute;
+  top: clamp(10px, 1.2vw, 16px);
+  right: clamp(12px, 1.4vw, 20px);
+  padding: 2px 14px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 4px;
+  font-size: clamp(11px, 0.95vw, 15px);
+}
+
+.quote {
+  color: #6c5cff;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.text {
+  max-width: 54ch;
+  margin: 8px 0 auto;
+  padding-right: clamp(0px, 4vw, 60px);
+  font-size: clamp(13px, 1.2vw, 18px);
+  line-height: 1.4;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #35296b;
+  font-size: 10px;
+}
+
+.name,
+.role {
+  display: block;
+}
+
+.name {
+  font-size: clamp(13px, 1.05vw, 16px);
+}
+
+.role {
+  margin-top: 2px;
+  font-size: clamp(10px, 0.8vw, 12px);
+  color: rgb(247 247 255 / 80%);
+}
+
+.desktopOnly {
+  @include desktop-only;
+}
+
+.more {
+  margin-top: 16px;
+  @include mobile-only;
+}
+
+.moreButton {
+  @include outline-button;
+}
+
+.moreClose,
+.more[open] .moreOpen {
+  display: none;
+}
+
+.more[open] .moreClose {
+  display: inline;
+}
+
+.moreList {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Мобильный макет: шапка карточки (аватар, имя, должность) сверху, затем текст
+@include mobile {
+  .section {
+    margin-top: 56px;
+    padding-top: 0;
+    border-top: 0;
+    background: $mobile-bg;
+  }
+
+  .inner {
+    width: calc(100% - 32px);
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .card {
+    border-color: rgb(255 255 255 / 45%);
+    border-radius: 20px;
+    background: $mobile-bg;
+  }
+
+  .featured {
+    background: linear-gradient(180deg, #7b3df2, #4a2a9c 45%, $mobile-bg);
+  }
+
+  .figure {
+    min-height: 0;
+    padding: 20px 18px 24px;
+  }
+
+  .tag,
+  .quote {
+    display: none;
+  }
+
+  .author {
+    order: -1;
+    gap: 14px;
+    margin: 0 0 18px;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 14px;
+  }
+
+  .name {
+    font-size: 18px;
+    font-weight: 300;
+  }
+
+  .role {
+    font-size: 13px;
+  }
+
+  .text {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+}

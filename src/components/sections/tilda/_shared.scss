@@ -1,0 +1,119 @@
+// Общие примеси секций страницы /web/tilda
+$accent: #843bf5;
+$page-bg: #0a0e26;
+$surface: #222640;
+$line: rgb(255 255 255 / 38%);
+
+@mixin container {
+  width: min(calc(100% - clamp(32px, 6vw, 120px)), 1520px);
+  margin-inline: auto;
+}
+
+@mixin section-title {
+  margin: 0;
+  font-size: clamp(26px, 2.7vw, 42px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+@mixin surface-card {
+  border: 1px solid $line;
+  border-radius: 18px;
+  background: $surface;
+}
+
+// Активная карточка: тёмная поверхность с фиолетовым свечением справа внизу
+@mixin glow-card {
+  border-color: rgb(255 255 255 / 55%);
+  background:
+    radial-gradient(ellipse 60% 90% at 88% 100%, rgb(88 45 170 / 85%), transparent 70%),
+    #0a0d24;
+}
+
+@mixin gradient-button($min-height: 48px, $font-size: 18px) {
+  display: grid;
+  min-height: $min-height;
+  padding: 8px 18px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: linear-gradient(105deg, #665cff, #0089c9);
+  color: #fff;
+  font-size: $font-size;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    filter 160ms ease,
+    transform 160ms ease;
+
+  &:hover,
+  &:focus-visible {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// ---- Мобильный макет (до 760px) ----
+$mobile: 760px;
+$mobile-bg: #0a0d2b;
+$mobile-card: #05101a;
+
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content;
+  }
+}
+
+// Элемент виден только на десктопе/планшете
+@mixin desktop-only {
+  @media (max-width: $mobile) {
+    display: none;
+  }
+}
+
+// Элемент виден только на мобильных. Ставить в конце правила
+@mixin mobile-only($display: block) {
+  display: none;
+
+  @media (max-width: $mobile) {
+    display: $display;
+  }
+}
+
+// Карточка мобильного макета: тёмная, тонкая рамка, фиолетовое свечение справа внизу
+@mixin mobile-card {
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 70% 80% at 100% 100%, rgb(88 45 170 / 80%), transparent 70%),
+    #0a0d24;
+}
+
+// Кнопка «Смотреть еще»
+@mixin outline-button {
+  display: grid;
+  width: 100%;
+  min-height: 52px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 14px;
+  background: transparent;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #8969ff;
+    outline-offset: 3px;
+  }
+}

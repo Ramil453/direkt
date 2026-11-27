@@ -1,0 +1,153 @@
+@use './shared' as *;
+
+.section {
+  padding-top: clamp(32px, 4.4vw, 64px);
+  background: $page-bg;
+  color: #f7f7ff;
+}
+
+.inner {
+  @include container;
+}
+
+.title {
+  @include section-title;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.3vw, 20px);
+  margin: clamp(20px, 3vw, 44px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  min-height: clamp(76px, 8vw, 124px);
+  padding: 12px 16px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 8px;
+  background: #05101a;
+  font-size: clamp(16px, 1.55vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transition: border-color 180ms ease;
+
+  &:hover {
+    border-color: rgb(132 59 245 / 90%);
+  }
+}
+
+.desktopOnly {
+  @include desktop-only;
+}
+
+.mobileBlock {
+  margin-top: 28px;
+  @include mobile-only;
+}
+
+.badges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 20px 12px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 28px;
+  background: $mobile-bg;
+  text-align: center;
+}
+
+.badgeLogo {
+  width: min(100%, 110px);
+  height: auto;
+  margin-bottom: 14px;
+}
+
+.badgeName {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.badgeNote {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.more {
+  margin-top: 28px;
+}
+
+.moreButton {
+  @include outline-button;
+}
+
+.moreClose,
+.more[open] .moreOpen {
+  display: none;
+}
+
+.more[open] .moreClose {
+  display: inline;
+}
+
+.moreList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    min-height: 76px;
+    padding: 10px 12px;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 16px;
+    background: $mobile-card;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+
+@include mobile {
+  .section {
+    padding-top: 56px;
+    background: $mobile-bg;
+  }
+
+  .inner {
+    width: calc(100% - 32px);
+  }
+
+  .title {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
