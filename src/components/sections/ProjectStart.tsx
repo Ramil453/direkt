@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import ProjectStartForm from './ProjectStartForm';
+import LeadFormFields from './LeadFormFields';
 import styles from './ProjectStart.module.scss';
 
 export default function ProjectStart() {
@@ -22,7 +22,7 @@ export default function ProjectStart() {
             Старт проекта
           </h2>
           <p className={styles.description}>Любим интересные, сложные проекты и собачек!</p>
-          <ProjectStartForm />
+          <LeadFormFields compact variant="home" />
         </div>
       </div>
     </section>

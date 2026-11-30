@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { competencies } from '@/features/bitrix/content';
 import type { Competency } from '@/features/bitrix/types';
+import ShowMore from '../ShowMore';
 import styles from './Competencies.module.scss';
 
 const ICONS = {
@@ -46,20 +47,22 @@ export default function Competencies() {
             />
           ))}
         </ul>
-        <details className={styles.more}>
-          <summary className={styles.moreButton}>
-            <span className={styles.moreOpen}>Смотреть еще</span>
-            <span className={styles.moreClose}>Свернуть</span>
-          </summary>
-          <ul className={styles.moreList}>
-            {competencies.map(
-              (item, index) =>
-                !mobileIndexes.includes(index) && (
-                  <CompetencyCard key={`${item.title}-${index}`} item={item} />
-                ),
-            )}
-          </ul>
-        </details>
+        <ShowMore
+          classes={{
+            more: styles.more,
+            button: styles.moreButton,
+            open: styles.moreOpen,
+            close: styles.moreClose,
+            list: styles.moreList,
+          }}
+        >
+          {competencies.map(
+            (item, index) =>
+              !mobileIndexes.includes(index) && (
+                <CompetencyCard key={`${item.title}-${index}`} item={item} />
+              ),
+          )}
+        </ShowMore>
       </div>
     </section>
   );

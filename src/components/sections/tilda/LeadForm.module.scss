@@ -86,116 +86,6 @@
   background: #161a33;
 }
 
-.form {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 14px;
-}
-
-.wide {
-  grid-column: 1 / -1;
-}
-
-.field {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 6px;
-
-  label {
-    font-size: clamp(13px, 1vw, 15px);
-  }
-}
-
-.control {
-  width: 100%;
-  min-height: 46px;
-  padding: 0 14px;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  outline: none;
-  background: #1f2340;
-  color: #fff;
-  font-size: 15px;
-  transition:
-    border-color 150ms ease,
-    background-color 150ms ease;
-
-  &::placeholder {
-    color: rgb(247 247 255 / 38%);
-    opacity: 1;
-  }
-
-  &:focus-visible {
-    border-color: #8969ff;
-    background: #232850;
-  }
-
-  &:user-invalid:not(:placeholder-shown) {
-    border-color: #ff7b91;
-  }
-}
-
-select.control {
-  appearance: none;
-  padding-right: 40px;
-  background-image:
-    linear-gradient(45deg, transparent 50%, #fff 50%),
-    linear-gradient(135deg, #fff 50%, transparent 50%);
-  background-position:
-    calc(100% - 20px) 50%,
-    calc(100% - 15px) 50%;
-  background-size:
-    5px 5px,
-    5px 5px;
-  background-repeat: no-repeat;
-  color: rgb(247 247 255 / 62%);
-
-  option {
-    background: #1f2340;
-    color: #fff;
-  }
-}
-
-.textarea {
-  min-height: 84px;
-  padding: 12px 14px;
-  resize: vertical;
-}
-
-.consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  color: rgb(247 247 255 / 80%);
-  font-size: clamp(12px, 0.95vw, 14px);
-  line-height: 1.4;
-  cursor: pointer;
-
-  input {
-    width: 15px;
-    height: 15px;
-    flex: 0 0 auto;
-    margin: 2px 0 0;
-    accent-color: #805cff;
-  }
-}
-
-.link {
-  color: $accent;
-}
-
-.submit {
-  @include gradient-button(58px, clamp(18px, 1.6vw, 24px));
-}
-
-.feedback {
-  margin: 0;
-  color: #ffb6c1;
-  font-size: 13px;
-  line-height: 1.35;
-}
-
 @media (max-width: 900px) {
   .inner {
     grid-template-columns: minmax(0, 1fr);
@@ -203,17 +93,6 @@ select.control {
 
   .title {
     max-width: none;
-  }
-}
-
-@media (max-width: 560px) {
-  .form {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .control {
-    min-height: 50px;
-    font-size: 16px;
   }
 }
 
@@ -270,59 +149,5 @@ select.control {
     border: 0;
     border-radius: 24px;
     background: $surface;
-  }
-
-  .form {
-    gap: 12px;
-  }
-
-  .control {
-    min-height: 52px;
-    border-radius: 16px;
-    background: $mobile-card;
-  }
-
-  .textarea {
-    min-height: 96px;
-  }
-
-  .submit {
-    order: 1;
-    min-height: 54px;
-    border-radius: 16px;
-  }
-
-  .consent {
-    order: 2;
-    align-items: center;
-    font-size: 16px;
-
-    input {
-      width: 22px;
-      height: 22px;
-      appearance: none;
-      border: 2px solid #805cff;
-      border-radius: 50%;
-      background: transparent;
-
-      &:checked {
-        background: radial-gradient(circle, #805cff 45%, transparent 50%);
-      }
-
-      &:focus-visible {
-        outline: 2px solid #b7a5ff;
-        outline-offset: 2px;
-      }
-    }
-  }
-
-  .feedback {
-    order: 3;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .control {
-    transition: none;
   }
 }

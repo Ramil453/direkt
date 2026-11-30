@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { competencies, partnerBadges } from '@/features/tilda/content';
+import ShowMore from '../ShowMore';
 import styles from './Competencies.module.scss';
 
 export default function Competencies() {
@@ -36,17 +37,19 @@ export default function Competencies() {
             ))}
           </ul>
 
-          <details className={styles.more}>
-            <summary className={styles.moreButton}>
-              <span className={styles.moreOpen}>Смотреть еще</span>
-              <span className={styles.moreClose}>Свернуть</span>
-            </summary>
-            <ul className={styles.moreList}>
-              {competencies.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </details>
+          <ShowMore
+            classes={{
+              more: styles.more,
+              button: styles.moreButton,
+              open: styles.moreOpen,
+              close: styles.moreClose,
+              list: styles.moreList,
+            }}
+          >
+            {competencies.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ShowMore>
         </div>
       </div>
     </section>
