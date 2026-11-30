@@ -1,0 +1,64 @@
+@use './shared' as *;
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 1.5vw, 24px);
+  padding: 0 16px clamp(20px, 2.2vw, 34px);
+
+  p {
+    margin: 0;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(26px, 3.2vw, 56px);
+}
+
+.item {
+  color: #fff;
+  font-size: clamp(15px, 1.05vw, 20px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+a.item:hover,
+a.item:focus-visible {
+  color: #b99cff;
+}
+
+.active {
+  color: $accent;
+}
+
+a.active:hover,
+a.active:focus-visible {
+  color: #a672ff;
+}
+
+@include mobile {
+  .nav {
+    gap: 12px;
+    padding: 0 10px 12px;
+
+    > p {
+      display: none;
+    }
+  }
+
+  .row {
+    gap: 10px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

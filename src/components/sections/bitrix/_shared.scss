@@ -1,0 +1,96 @@
+// Общие токены и примеси страницы /web/bitrix
+$accent: #843bf5;
+$page-bg: #0a0e26;
+$surface: #222640;
+$dark: #05101a;
+$line: rgb(255 255 255 / 38%);
+
+@mixin container {
+  width: calc(100% - clamp(48px, 6.25vw, 120px));
+  max-width: 1800px;
+  margin-inline: auto;
+
+  @media (max-width: 760px) {
+    width: calc(100% - 20px);
+  }
+}
+
+@mixin section-title {
+  margin: 0;
+  font-size: clamp(28px, 2.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+@mixin surface-card {
+  border: 1px solid $line;
+  border-radius: 18px;
+  background: $surface;
+}
+
+// Активная карточка: тёмная поверхность с фиолетовым свечением
+@mixin glow-card {
+  border-color: rgb(255 255 255 / 55%);
+  background:
+    radial-gradient(ellipse 60% 90% at 88% 100%, rgb(88 45 170 / 85%), transparent 70%),
+    #0a0d24;
+}
+
+@mixin gradient-button($min-height: 56px, $font-size: 20px) {
+  display: grid;
+  min-height: $min-height;
+  padding: 8px 18px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(105deg, #665cff, #0089c9);
+  color: #fff;
+  font-size: $font-size;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    filter 160ms ease,
+    transform 160ms ease;
+
+  &:hover,
+  &:focus-visible {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+$mobile: 760px;
+$mobile-bg: #0a0d26;
+
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content;
+  }
+}
+
+@mixin outline-button {
+  display: grid;
+  min-height: 54px;
+  width: 100%;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #8969ff;
+    outline-offset: 3px;
+  }
+}

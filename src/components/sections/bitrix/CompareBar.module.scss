@@ -1,0 +1,42 @@
+@use './shared' as *;
+
+.section {
+  padding-top: clamp(28px, 2.8vw, 54px);
+  background: $page-bg;
+  color: #f7f7ff;
+}
+
+.inner {
+  @include container;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(12px, 1.2vw, 22px) clamp(20px, 2vw, 38px);
+  border-radius: 18px;
+  background: #231a52;
+}
+
+.title {
+  @include section-title;
+  font-size: clamp(24px, 2.1vw, 40px);
+}
+
+.arrows {
+  width: clamp(44px, 3.2vw, 60px);
+  height: auto;
+  flex: 0 0 auto;
+}
+
+@include mobile {
+  .section {
+    background: $mobile-bg;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+}
