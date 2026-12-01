@@ -17,9 +17,9 @@ export const directions: NavItem[] = [
 export const technologies: NavItem[] = [
   { label: 'Tilda', href: '/web/tilda' },
   { label: '1С-Битрикс', href: '/web/bitrix', active: true },
-  { label: 'Laravel' },
-  { label: 'PWA' },
-  { label: 'APK' },
+  { label: 'Laravel', href: '/web/Laravel' },
+  { label: 'PWA', href: '/web/pwa' },
+  { label: 'APK', href: '/web/apk' },
 ];
 
 export const intro = {

@@ -141,14 +141,6 @@
     background: $mobile-bg;
   }
 
-  .inner {
-    width: calc(100% - 32px);
-  }
-
-  .title {
-    font-size: 30px;
-  }
-
   .grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -188,12 +180,12 @@
   }
 
   .name {
-    font-size: 18px;
-    font-weight: 300;
+    font-size: 16px;
+    font-weight: 400;
   }
 
   .role {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .text {

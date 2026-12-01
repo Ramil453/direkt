@@ -23,7 +23,7 @@ export default function Intro() {
             <a href="/web/pwa" className={styles.active} aria-current="page">
               PWA
             </a>
-            <span className={styles.apk}>APK</span>
+            <a href="/web/apk">APK</a>
           </div>
         </nav>
       </div>

@@ -51,6 +51,13 @@
   display: grid;
 }
 
+@media (max-width: 760px) {
+  :global(div):has(> .header .mobileNavigationOpen) {
+    position: relative;
+    z-index: 3;
+  }
+}
+
 @media (max-width: 700px) {
   .header {
     flex-wrap: nowrap;

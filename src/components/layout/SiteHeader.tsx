@@ -1,24 +1,31 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import styles from './SiteHeader.module.scss';
 
 const navigation = [
   { label: 'Направления', href: '#directions' },
-  { label: 'Работы', href: '#works' },
+  { label: 'Работы', href: '/#works' },
   { label: 'Продукты', href: '#products' },
-  { label: 'Блог', href: '#blog' },
+  { label: 'Блог', href: '/#blog' },
   { label: 'О нас', href: '#about' },
   { label: 'Контакты', href: '#contacts' },
 ];
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const contactHref = pathname === '/web/bitrix' || pathname === '/web/tilda' ? '#request' : '#contacts';
+  const links = navigation.map((item) =>
+    item.label === 'Контакты' ? { ...item, href: contactHref } : item,
+  );
 
   return (
     <header className={styles.header}>
-      <a className={styles.brand} href="#directions" aria-label="Direkt Ink — главная">
+      <Link className={styles.brand} href="/" aria-label="Direkt Ink — главная">
         <Image
           className={styles.brandLogo}
           src="/images/logo.png"
@@ -27,9 +34,9 @@ export default function SiteHeader() {
           height={52}
           priority
         />
-      </a>
+      </Link>
       <nav className={styles.navigation} aria-label="Основная навигация">
-        {navigation.map((item) => (
+        {links.map((item) => (
           <a key={item.href} href={item.href}>
             {item.label}
           </a>
@@ -53,7 +60,7 @@ export default function SiteHeader() {
         aria-label="Основная навигация"
         aria-hidden={!menuOpen}
       >
-        {navigation.map((item) => (
+        {links.map((item) => (
           <a href={item.href} key={item.href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
             {item.label}
           </a>

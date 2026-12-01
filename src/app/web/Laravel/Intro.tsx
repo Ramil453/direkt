@@ -22,8 +22,8 @@ export default function Intro() {
             <a className={styles.active} href="/web/Laravel" aria-current="page">
               Laravel
             </a>
-            <span>PWA</span>
-            <span>APK</span>
+            <a href="/web/pwa">PWA</a>
+            <a href="/web/apk">APK</a>
           </div>
         </nav>
       </div>

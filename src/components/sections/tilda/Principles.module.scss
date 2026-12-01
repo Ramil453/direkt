@@ -68,18 +68,11 @@
     background: $mobile-bg;
   }
 
-  .inner {
-    width: calc(100% - 56px);
-  }
-
-  .title {
-    font-size: 30px;
-  }
-
   .grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     margin-top: 28px;
+    margin-inline: 18px;
   }
 
   .card {

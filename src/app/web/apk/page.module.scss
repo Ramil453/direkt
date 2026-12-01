@@ -1,0 +1,79 @@
+.mobile,
+.mobileCompetencies,
+.pricingLead {
+  display: none;
+}
+
+.introCards {
+  display: flex;
+  flex-direction: column;
+}
+
+.page .tiers {
+  margin-top: clamp(32px, 4vw, 76px);
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: clamp(20px, 1.5vw, 29px);
+  }
+}
+
+.page .apps li:last-child h2 {
+  padding-block: clamp(24px, 2.2vw, 42px);
+  font-weight: 700;
+}
+
+.page .apps {
+  align-items: end;
+}
+
+.page .principles li:first-child,
+.page .scenarios li:first-child {
+  background: radial-gradient(ellipse at 100% 100%, rgb(88 45 170 / 80%), transparent 70%), #0a0d24;
+}
+
+.page .advantages li:first-child {
+  background: linear-gradient(180deg, transparent, #843bf5);
+}
+
+@media (max-width: 760px) {
+  .desktop,
+  .desktopStages {
+    display: none;
+  }
+
+  .mobile,
+  .mobileCompetencies {
+    display: block;
+  }
+
+  .page .apps {
+    order: -1;
+    align-items: stretch;
+  }
+
+  .page .apps li:last-child h2 {
+    padding: 0;
+  }
+
+  .page .tiers {
+    margin-top: 32px;
+
+    h2 {
+      font-size: 22px;
+    }
+  }
+
+  .page .scenarios li:nth-child(3) {
+    order: initial;
+  }
+
+  .page .scenarios li:first-child,
+  .page .principles li:first-child {
+    background: #05101a;
+  }
+
+  .page .advantages li:not(:first-child) p {
+    display: none;
+  }
+}

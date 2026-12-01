@@ -136,14 +136,6 @@
     padding-top: 56px;
     background: $mobile-bg;
   }
-
-  .inner {
-    width: calc(100% - 32px);
-  }
-
-  .title {
-    font-size: 30px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
