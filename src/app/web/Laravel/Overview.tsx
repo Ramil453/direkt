@@ -3,7 +3,7 @@ import styles from './page.module.scss';
 
 export default function Overview() {
   return (
-    <section className={styles.section} aria-labelledby="overview-title">
+    <section className={`${styles.section} ${styles.overviewSection}`} aria-labelledby="overview-title">
       <div className={styles.container}>
         <h2 className={styles.heading} id="overview-title">
           От идеи сервиса до рабочей платформы

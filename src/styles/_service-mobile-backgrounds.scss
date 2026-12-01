@@ -1,0 +1,63 @@
+@mixin hero-top($background) {
+  position: relative;
+  background: $background;
+
+  &::before {
+    position: absolute;
+    z-index: 1;
+    top: -20px;
+    right: 0;
+    width: 190px;
+    height: 322px;
+    background: url('/images/tilda/blob-hero.webp') left top / 260px auto no-repeat;
+    content: '';
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  &::after {
+    position: absolute;
+    z-index: 0;
+    inset: 0 0 auto;
+    height: 500px;
+    background:
+      radial-gradient(ellipse 90% 80% at 0% 16%, rgb(80 36 160 / 55%), transparent 70%),
+      radial-gradient(ellipse 80% 70% at 100% 8%, rgb(98 52 190 / 55%), transparent 70%);
+    content: '';
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+@mixin hero-intro($background) {
+  background: $background;
+
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+@mixin overview($background) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: $background;
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    top: 20px;
+    right: 0;
+    width: 210px;
+    height: 276px;
+    background: url('/images/tilda/blob-idea.webp') left top / 320px auto no-repeat;
+    content: '';
+    opacity: 0.85;
+    pointer-events: none;
+  }
+}

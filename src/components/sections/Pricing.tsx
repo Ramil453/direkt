@@ -13,6 +13,7 @@ type Pack = {
 
 type Props = {
   title: string;
+  mobileTitle?: string;
   lead: string;
   packs: readonly Pack[];
   classes: Record<string, string>;
@@ -21,6 +22,7 @@ type Props = {
 
 export default function Pricing({
   title,
+  mobileTitle,
   lead,
   packs,
   classes: c,
@@ -30,7 +32,14 @@ export default function Pricing({
     <section className={c.section} aria-labelledby="pricing-title">
       <div className={c.inner}>
         <h2 className={c.title} id="pricing-title">
-          {title}
+          {mobileTitle ? (
+            <>
+              <span className={c.desktopTitle}>{title}</span>
+              <span className={c.mobileTitle}>{mobileTitle}</span>
+            </>
+          ) : (
+            title
+          )}
         </h2>
         <p className={c.lead}>{lead}</p>
         <div className={c.grid}>

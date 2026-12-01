@@ -1,3 +1,5 @@
+@use '../../../styles/service-mobile-backgrounds' as mobile-backgrounds;
+
 $background: #0a0e26;
 $surface: #222640;
 $line: rgb(255 255 255 / 38%);
@@ -598,6 +600,10 @@ $line: rgb(255 255 255 / 38%);
 }
 
 @media (max-width: 760px) {
+  .page {
+    background: #0a0d26;
+  }
+
   .principlesHeading {
     max-width: 9ch;
     margin-left: 18px;
@@ -608,7 +614,7 @@ $line: rgb(255 255 255 / 38%);
   }
 
   .top {
-    background: #1b1648;
+    @include mobile-backgrounds.hero-top(#0a0d26);
   }
 
   .header {
@@ -630,6 +636,7 @@ $line: rgb(255 255 255 / 38%);
 
   .intro {
     padding-top: 36px;
+    @include mobile-backgrounds.hero-intro(#0a0d26);
 
     h1 {
       font-size: clamp(26px, 7vw, 30px);
@@ -749,6 +756,10 @@ $line: rgb(255 255 255 / 38%);
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     font-size: 16px;
+  }
+
+  .overviewSection {
+    @include mobile-backgrounds.overview(#0a0d26);
   }
 
   .overviewAction img {

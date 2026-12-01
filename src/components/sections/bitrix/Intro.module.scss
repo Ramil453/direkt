@@ -1,4 +1,5 @@
 @use './shared' as *;
+@use '../../../styles/service-mobile-backgrounds' as mobile-backgrounds;
 
 .top {
   background: $dark;
@@ -137,7 +138,7 @@
 
 @include mobile {
   .top {
-    background: #1b1648;
+    @include mobile-backgrounds.hero-top($mobile-bg);
   }
 
   .headerWrap {
@@ -146,9 +147,7 @@
 
   .intro {
     padding: 36px 0 40px;
-    background:
-      radial-gradient(ellipse 75% 20% at 100% 0%, rgb(98 52 190 / 65%), transparent 75%),
-      $mobile-bg;
+    @include mobile-backgrounds.hero-intro($mobile-bg);
   }
 
   .rule,
