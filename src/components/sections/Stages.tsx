@@ -5,6 +5,8 @@ type Props = {
   classes: Record<string, string>;
   highlightFirst?: boolean;
   plain?: boolean;
+  title?: string;
+  mobileTitle?: string;
 };
 
 export default function Stages({
@@ -12,12 +14,19 @@ export default function Stages({
   classes: c,
   highlightFirst = false,
   plain = false,
+  title = 'Этапы разработки',
+  mobileTitle,
 }: Props) {
   return (
     <section className={c.section} aria-labelledby="stages-title">
       <div className={c.inner}>
         <h2 className={c.title} id="stages-title">
-          Этапы разработки
+          {mobileTitle ? (
+            <>
+              <span className={c.desktopOnly}>{title}</span>
+              <span className={c.mobileOnly}>{mobileTitle}</span>
+            </>
+          ) : title}
         </h2>
         <ol className={c.grid}>
           {stages.map((stage, index) => (

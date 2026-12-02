@@ -30,16 +30,23 @@ function CompetencyCard({ item, className = '' }: { item: Competency; className?
   );
 }
 
-export default function Competencies() {
-  const mobileIndexes = [0, 1, 3, 4];
+export default function Competencies({
+  items = competencies,
+  mobileIndexes = [0, 1, 3, 4],
+  titleId = 'competencies-title',
+}: {
+  items?: readonly Competency[];
+  mobileIndexes?: readonly number[];
+  titleId?: string;
+} = {}) {
   return (
-    <section className={styles.section} aria-labelledby="competencies-title">
+    <section className={styles.section} aria-labelledby={titleId}>
       <div className={styles.inner}>
-        <h2 className={styles.title} id="competencies-title">
+        <h2 className={styles.title} id={titleId}>
           Компетенции:
         </h2>
         <ul className={styles.grid}>
-          {competencies.map((item, index) => (
+          {items.map((item, index) => (
             <CompetencyCard
               key={`${item.title}-${index}`}
               item={item}
@@ -56,7 +63,7 @@ export default function Competencies() {
             list: styles.moreList,
           }}
         >
-          {competencies.map(
+          {items.map(
             (item, index) =>
               !mobileIndexes.includes(index) && (
                 <CompetencyCard key={`${item.title}-${index}`} item={item} />
