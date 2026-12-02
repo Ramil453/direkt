@@ -22,12 +22,12 @@ export const directions = [
   {
     title: 'Бренд-платформа',
     description: 'Формируем характер, ценности, брендбук и правила, которые делают бренд цельным и понятным',
-    href: '/art#products',
+    href: '/art/brand-platform',
   },
   {
     title: 'Дизайн-система',
     description: 'Собираем UI-kit, компоненты и правила для сайтов и интерфейсов, чтобы бренд выглядел едино в digital-среде',
-    href: '/art#products',
+    href: '/art/design-system',
   },
 ];
 

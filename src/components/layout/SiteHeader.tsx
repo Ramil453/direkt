@@ -10,8 +10,8 @@ const navigation = [
   { label: 'Направления', href: '#directions' },
   { label: 'Работы', href: '/#works' },
   { label: 'Продукты', href: '#products' },
-  { label: 'Блог', href: '/#blog' },
-  { label: 'О нас', href: '#about' },
+  { label: 'Блог', href: '/blog' },
+  { label: 'О нас', href: '/about' },
   { label: 'Контакты', href: '#contacts' },
 ];
 
