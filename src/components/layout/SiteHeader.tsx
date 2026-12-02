@@ -9,7 +9,7 @@ import styles from './SiteHeader.module.scss';
 const navigation = [
   { label: 'Направления', href: '#directions' },
   { label: 'Работы', href: '/#works' },
-  { label: 'Продукты', href: '#products' },
+  { label: 'Продукты', href: '/products' },
   { label: 'Блог', href: '/blog' },
   { label: 'О нас', href: '/about' },
   { label: 'Контакты', href: '#contacts' },
@@ -36,10 +36,10 @@ export default function SiteHeader() {
         />
       </Link>
       <nav className={styles.navigation} aria-label="Основная навигация">
-        {links.map((item) => (
-          <a key={item.href} href={item.href}>
-            {item.label}
-          </a>
+        {links.map((item) => item.label === 'Продукты' ? (
+          <Link key={item.href} href={item.href}>{item.label}</Link>
+        ) : (
+          <a key={item.href} href={item.href}>{item.label}</a>
         ))}
       </nav>
       <button
@@ -60,10 +60,10 @@ export default function SiteHeader() {
         aria-label="Основная навигация"
         aria-hidden={!menuOpen}
       >
-        {links.map((item) => (
-          <a href={item.href} key={item.href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
-            {item.label}
-          </a>
+        {links.map((item) => item.label === 'Продукты' ? (
+          <Link href={item.href} key={item.href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>{item.label}</Link>
+        ) : (
+          <a href={item.href} key={item.href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>{item.label}</a>
         ))}
       </nav>
     </header>
