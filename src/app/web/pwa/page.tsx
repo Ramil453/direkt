@@ -3,7 +3,6 @@ import Principles from '@/components/sections/Principles';
 import Stages from '@/components/sections/Stages';
 import Pricing from '@/components/sections/Pricing';
 import Reviews from '@/components/sections/Reviews';
-import Competencies from '@/components/sections/Competencies';
 import LeadForm from '@/components/sections/LeadForm';
 import { reviews } from '@/features/bitrix/content';
 import Intro from './Intro';
@@ -94,7 +93,6 @@ export default function PwaPage() {
           }}
           semanticAuthor
         />
-        <Competencies />
       </div>
       <LeadForm
         variant="laravel"
