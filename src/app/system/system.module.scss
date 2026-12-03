@@ -11,33 +11,6 @@ $line: rgb(255 255 255 / 38%);
   pointer-events: none;
 
   a, button, nav { pointer-events: auto; }
-  header > nav:not([id]) { display: none; }
-  header > button {
-    display: flex;
-    width: 44px;
-    height: 44px;
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
-    padding: 8px;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    span { width: 27px; height: 2px; background: white; }
-  }
-  header > nav[id] {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    display: none;
-    min-width: 220px;
-    padding: 12px;
-    border: 1px solid $line;
-    border-radius: 8px;
-    background: #070811;
-    a { display: block; padding: 10px; color: white; text-decoration: none; }
-  }
-  header > nav[id][aria-hidden='false'] { display: block; }
 }
 
 .top > nav { padding-top: 20px; }

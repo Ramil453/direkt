@@ -1,0 +1,211 @@
+.toggle {
+  display: flex;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-left: auto;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+
+  span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    flex: 0 0 auto;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 200ms ease, opacity 200ms ease;
+  }
+
+  &.toggle:focus-visible {
+    outline: 2px solid #bc90ff;
+    outline-offset: 3px;
+  }
+}
+
+.toggleOpen {
+  span:first-child {
+    transform: translateY(9px) rotate(45deg);
+  }
+
+  span:nth-child(2) {
+    opacity: 0;
+  }
+
+  span:last-child {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: rgb(7 10 27 / 94%);
+  color: #f7f7ff;
+  opacity: 0;
+  transition: opacity 400ms ease;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 65%);
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  &[data-state='open'] {
+    opacity: 1;
+  }
+
+  &[data-state='open']::backdrop {
+    opacity: 1;
+  }
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(clamp(20px, 3.125vw, 60px), env(safe-area-inset-right));
+}
+
+.navigation {
+  width: 100%;
+  height: 100%;
+  padding:
+    max(100px, calc(env(safe-area-inset-top) + 80px))
+    max(clamp(24px, 7vw, 135px), env(safe-area-inset-right))
+    max(36px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  ul {
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(12px, 2vh, 24px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    max-width: 100%;
+    opacity: 0;
+    transform: translateX(48px);
+    transition:
+      opacity 200ms ease calc((5 - var(--item-index)) * 30ms),
+      transform 200ms ease calc((5 - var(--item-index)) * 30ms);
+  }
+
+  a {
+    display: block;
+    padding: 5px 2px;
+    color: #f7f7ff;
+    font-size: clamp(30px, 3.5vw, 62px);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: right;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  a:hover,
+  &.navigation a:focus-visible {
+    color: #b985ff;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #b985ff;
+    outline-offset: 4px;
+  }
+}
+
+.dialog[data-state='open'] .navigation li {
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: calc(var(--item-index) * 45ms);
+}
+
+@media (max-width: 760px) {
+  .toggle {
+    width: 44px;
+    height: 44px;
+    gap: 6px;
+  }
+
+  .toggleOpen {
+    span:first-child {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    span:last-child {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+  }
+
+  .close {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+  }
+
+  .navigation {
+    padding-top: max(80px, calc(env(safe-area-inset-top) + 68px));
+    padding-right: max(24px, env(safe-area-inset-right));
+
+    ul {
+      gap: 10px;
+    }
+
+    li {
+      transform: translateX(20px);
+      transition-duration: 150ms;
+      transition-delay: calc((5 - var(--item-index)) * 20ms);
+    }
+
+    a {
+      min-height: 48px;
+      font-size: clamp(28px, 7vw, 38px);
+    }
+  }
+
+  .dialog {
+    transition-duration: 260ms;
+  }
+
+  .dialog::backdrop {
+    transition-duration: 260ms;
+  }
+
+  .dialog[data-state='open'] .navigation li {
+    transition-delay: calc(var(--item-index) * 30ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle span,
+  .dialog,
+  .dialog::backdrop,
+  .navigation li,
+  .navigation a {
+    transition: none;
+  }
+}

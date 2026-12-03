@@ -1,0 +1,1010 @@
+$background: #07111c;
+$mobile-background: #0a112b;
+$surface: #202a35;
+$purple: #923cff;
+$line: rgb(235 241 250 / 72%);
+
+.page {
+  overflow: clip;
+  background: $background;
+  color: #f7f7ff;
+}
+
+.container {
+  width: calc(100% - clamp(40px, 6.25vw, 120px));
+  max-width: 1800px;
+  margin-inline: auto;
+}
+
+.page :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #b985ff;
+  outline-offset: 3px;
+}
+
+.top {
+  background: $background;
+}
+
+.header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  width: calc(100% - clamp(40px, 6.25vw, 120px));
+  max-width: 1800px;
+  align-items: center;
+  margin-inline: auto;
+  padding-top: 24px;
+
+  :global(header) {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  :global(header > a img) {
+    width: clamp(110px, 8vw, 150px);
+  }
+}
+
+.headerTitle {
+  position: absolute;
+  top: calc(50% + 12px);
+  left: 50%;
+  color: $purple;
+  font-size: clamp(15px, 1.3vw, 22px);
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+}
+
+.breadcrumbs {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  display: flex;
+  gap: 20px;
+  color: rgb(247 247 255 / 68%);
+  font-size: 13px;
+  line-height: 1.35;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.hero {
+  position: relative;
+  margin-top: clamp(70px, 6.25vw, 120px);
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 52% 130% at 82% 0, rgb(91 36 167 / 78%), transparent 75%),
+    linear-gradient(110deg, #090c1d, #111025 55%, #231044);
+}
+
+.heroMain {
+  display: grid;
+  min-height: 400px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  align-items: center;
+  gap: 38px;
+  padding: 34px 30px;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 830px;
+}
+
+.heroCopy h1 {
+  max-width: 25ch;
+  margin: 0;
+  font-size: clamp(38px, 3vw, 56px);
+  line-height: 1.1;
+}
+
+.heroCopy > p {
+  max-width: 48ch;
+  margin: 22px 0 0;
+  color: rgb(247 247 255 / 72%);
+  font-size: clamp(18px, 1.35vw, 25px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.primaryButton,
+.buyButton {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(105deg, #665cff, #0089c9);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.heroCopy .primaryButton {
+  min-width: 256px;
+  margin-top: 22px;
+}
+
+.serverMark {
+  position: relative;
+  display: grid;
+  width: clamp(230px, 16vw, 310px);
+  aspect-ratio: 1;
+  place-items: center;
+  justify-self: center;
+  border: 1px solid rgb(146 60 255 / 28%);
+  border-radius: 50%;
+  color: $purple;
+
+  &::before {
+    position: absolute;
+    inset: 12%;
+    border: 1px solid rgb(146 60 255 / 56%);
+    border-radius: 50%;
+    content: '';
+  }
+}
+
+.serverGlow {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(146 60 255 / 16%), transparent 68%);
+
+  svg {
+    width: 46%;
+    height: auto;
+    filter: drop-shadow(0 0 18px rgb(146 60 255 / 62%));
+  }
+}
+
+.anchorNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 30px 28px;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+
+  a {
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 9%);
+    color: #f7f7ff;
+    font-size: 14px;
+    text-decoration: none;
+
+    &:hover {
+      background: rgb(146 60 255 / 30%);
+    }
+  }
+}
+
+.about {
+  padding-top: clamp(100px, 7vw, 132px);
+  text-align: center;
+  scroll-margin-top: 32px;
+}
+
+.sectionLabel {
+  display: block;
+  margin: 0;
+  color: $purple;
+  font-size: clamp(13px, 0.95vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.mobileSectionTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.aboutCopy {
+  max-width: 930px;
+  margin: 18px auto 0;
+  color: rgb(247 247 255 / 72%);
+  font-size: clamp(17px, 1.3vw, 24px);
+  line-height: 1.6;
+}
+
+.services,
+.pricing {
+  padding-top: clamp(86px, 6.5vw, 120px);
+  scroll-margin-top: 24px;
+}
+
+.sectionTitle {
+  margin: 18px 0 0;
+  font-size: clamp(34px, 3vw, 56px);
+  line-height: 1.08;
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.1vw, 60px);
+  margin: 42px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.serviceCard {
+  min-width: 0;
+  min-height: 410px;
+  padding: 26px;
+  border: 1px solid $line;
+  border-radius: 12px;
+  background: $surface;
+
+  h3 {
+    margin: 8px 0 0;
+    font-size: clamp(22px, 1.5vw, 28px);
+    line-height: 1.2;
+  }
+
+  h4 {
+    margin: 18px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid rgb(255 255 255 / 14%);
+    font-size: 14px;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+}
+
+.providerCategory {
+  margin: 0;
+  color: #bc73ff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.checkList {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 24px;
+    color: rgb(247 247 255 / 86%);
+    font-size: clamp(13px, 0.9vw, 16px);
+    line-height: 1.4;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: #c15bff;
+      content: '✓';
+      font-weight: 700;
+    }
+  }
+}
+
+.serviceCard h4 + .checkList {
+  margin-top: 12px;
+
+  li::before {
+    content: '✦';
+    font-size: 12px;
+  }
+}
+
+.mobileServiceDetails {
+  display: none;
+}
+
+.ctaBanner {
+  display: grid;
+  min-height: 450px;
+  grid-template-columns: minmax(0, 1fr) 220px 240px;
+  align-items: center;
+  gap: 30px;
+  margin-top: 38px;
+  padding: 40px;
+  border: 1px solid rgb(146 60 255 / 42%);
+  border-radius: 14px;
+  background: #171533;
+
+  > img {
+    width: min(100%, 190px);
+    height: auto;
+    justify-self: center;
+  }
+
+  .primaryButton {
+    justify-self: end;
+    min-width: 256px;
+  }
+}
+
+.bannerCopy {
+  h3 {
+    margin: 0;
+    font-size: clamp(22px, 1.5vw, 28px);
+  }
+
+  p {
+    max-width: 47ch;
+    margin: 14px 0 0;
+    color: rgb(247 247 255 / 70%);
+    font-size: clamp(17px, 1.2vw, 22px);
+    line-height: 1.5;
+  }
+}
+
+.pricing {
+  padding-top: clamp(72px, 5vw, 96px);
+}
+
+.providerGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  margin-top: 46px;
+}
+
+.providerGroup {
+  h3 {
+    margin: 0;
+    font-size: clamp(24px, 1.6vw, 30px);
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+
+.planGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.1vw, 60px);
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planCard {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 212px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 24px 18px 20px;
+  border: 1px solid rgb(235 241 250 / 20%);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #18212b, #151e28);
+  text-align: center;
+
+  h4 {
+    margin: 0;
+    font-size: clamp(22px, 1.75vw, 32px);
+    line-height: 1.2;
+  }
+}
+
+.planFeatured {
+  border-color: $purple;
+  background:
+    radial-gradient(ellipse 65% 45% at 80% 0, rgb(111 28 185 / 72%), transparent 100%),
+    radial-gradient(ellipse 45% 45% at 0 55%, rgb(91 36 167 / 38%), transparent 100%),
+    #11122b;
+  box-shadow: 0 0 28px rgb(146 60 255 / 18%);
+}
+
+.planPrices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.planPrice {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+
+  strong {
+    font-size: clamp(18px, 1.35vw, 25px);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  span {
+    color: rgb(247 247 255 / 54%);
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}
+
+.buyButton {
+  position: absolute;
+  top: calc(100% + 24px);
+  left: 50%;
+  width: 166px;
+  min-height: 50px;
+  transform: translateX(-50%);
+}
+
+.mobileOnlyPrice {
+  display: none;
+}
+
+.contact {
+  padding-top: clamp(84px, 6vw, 116px);
+  padding-bottom: clamp(54px, 4vw, 76px);
+  scroll-margin-top: 20px;
+}
+
+.contactInner {
+  display: grid;
+  min-height: 560px;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 110px);
+  padding: clamp(36px, 3.2vw, 60px);
+  border-radius: 40px;
+  background: $surface;
+}
+
+.contactInfo {
+  display: grid;
+  min-width: 0;
+  min-height: 100%;
+  place-items: center;
+}
+
+.contactSrOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.contactHidden {
+  display: none;
+}
+
+.contactMascot {
+  display: block;
+  width: clamp(210px, 24vw, 450px);
+  height: auto;
+}
+
+.contactPanel {
+  min-width: 0;
+
+  :global(form[class]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  :global(form > div[class] > label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  :global(form input[class]) {
+    min-height: 60px;
+    border: 0;
+    border-radius: 10px;
+    background: $background;
+    font-size: 17px;
+  }
+
+  :global(form input[class]::placeholder) {
+    color: rgb(247 247 255 / 82%);
+    opacity: 1;
+  }
+
+  :global(form > label[class]) {
+    color: rgb(247 247 255 / 76%);
+    font-size: 15px;
+  }
+
+  :global(form > label[class] input) {
+    width: 19px;
+    height: 19px;
+    appearance: none;
+    border: 0;
+    border-radius: 50%;
+    background: $purple;
+  }
+
+  :global(form > label[class] input:checked) {
+    box-shadow: inset 0 0 0 4px $purple, inset 0 0 0 8px $background;
+  }
+
+  :global(form > button[class]) {
+    min-height: 68px;
+    margin-top: 20px;
+    border-radius: 9px;
+    font-size: 25px;
+  }
+}
+
+.contactHead {
+  margin-bottom: 22px;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(36px, 2.6vw, 50px);
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  p {
+    margin: 18px 0 0;
+    color: rgb(247 247 255 / 80%);
+    font-size: clamp(17px, 1.15vw, 22px);
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 1200px) {
+  .heroMain {
+    grid-template-columns: minmax(0, 1.1fr) minmax(230px, 0.9fr);
+    gap: 22px;
+  }
+
+  .serverMark {
+    width: clamp(200px, 25vw, 280px);
+  }
+
+  .serviceGrid,
+  .planGrid {
+    gap: 22px;
+  }
+
+  .serviceCard {
+    padding: 20px;
+  }
+
+  .ctaBanner {
+    grid-template-columns: minmax(0, 1fr) 160px 210px;
+    padding: 30px;
+  }
+
+  .contactInner {
+    grid-template-columns: minmax(0, 0.85fr) minmax(320px, 1fr);
+    gap: 30px;
+    padding: 34px;
+  }
+}
+
+@media (max-width: 900px) {
+  .heroMain {
+    min-height: 360px;
+    grid-template-columns: minmax(0, 1.2fr) minmax(170px, 0.8fr);
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(34px, 4.2vw, 44px);
+  }
+
+  .serviceGrid {
+    grid-template-columns: 1fr;
+    max-width: 650px;
+    margin-inline: auto;
+  }
+
+  .serviceCard {
+    min-height: 0;
+  }
+
+  .ctaBanner {
+    min-height: 340px;
+    grid-template-columns: minmax(0, 1fr) 140px;
+
+    .primaryButton {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+
+  .planGrid {
+    gap: 12px;
+  }
+
+  .planCard {
+    padding-inline: 12px;
+  }
+
+  .planCard h4 {
+    font-size: 21px;
+  }
+
+  .planPrice strong {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    background: $mobile-background;
+  }
+
+  .container,
+  .header {
+    width: calc(100% - 32px);
+  }
+
+  .top {
+    background: linear-gradient(180deg, #3c1482 0, #17113e 25%, $mobile-background 68%);
+  }
+
+  .header {
+    padding-top: 14px;
+
+    :global(header) {
+      min-height: 44px;
+    }
+
+    :global(header > a) {
+      width: 32px;
+      height: 38px;
+      overflow: hidden;
+    }
+
+    :global(header > a img) {
+      width: 168px;
+      max-width: none;
+      height: auto;
+    }
+
+  }
+
+  .headerTitle {
+    top: calc(50% + 7px);
+    font-size: 15px;
+  }
+
+  .breadcrumbs {
+    top: calc(100% + 10px);
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .hero {
+    margin-top: 54px;
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .heroMain {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0 0 44px;
+  }
+
+  .heroCopy h1 {
+    max-width: 19ch;
+    font-size: clamp(28px, 7.7vw, 34px);
+    line-height: 1.22;
+  }
+
+  .heroCopy > p {
+    margin-top: 16px;
+    font-size: clamp(16px, 4.5vw, 20px);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .heroCopy .primaryButton {
+    display: flex;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 28px;
+    border-radius: 10px;
+    font-size: 18px;
+    text-transform: none;
+  }
+
+  .serverMark,
+  .anchorNav {
+    display: none;
+  }
+
+  .about {
+    padding-top: 40px;
+    text-align: left;
+  }
+
+  .about .sectionLabel {
+    display: none;
+  }
+
+  .mobileSectionTitle {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    font-size: 32px;
+    line-height: 1.1;
+    white-space: normal;
+  }
+
+  .aboutCopy {
+    margin-top: 30px;
+    font-size: 16px;
+    line-height: 1.38;
+  }
+
+  .services,
+  .pricing {
+    padding-top: 58px;
+  }
+
+  .services > .sectionLabel,
+  .pricing > .sectionLabel {
+    display: none;
+  }
+
+  .sectionTitle {
+    margin-top: 0;
+    font-size: clamp(30px, 8vw, 36px);
+    line-height: 1.15;
+  }
+
+  .serviceGrid {
+    gap: 18px;
+    margin-top: 30px;
+  }
+
+  .serviceCard {
+    min-height: 0;
+    padding: 30px 28px;
+    border-radius: 21px;
+    background: rgb(7 17 28 / 48%);
+
+    h3 {
+      margin-top: 28px;
+      font-size: 30px;
+    }
+  }
+
+  .providerCategory {
+    font-size: 14px;
+  }
+
+  .desktopServiceDetails {
+    display: none;
+  }
+
+  .mobileServiceDetails {
+    display: block;
+
+    .checkList {
+      gap: 9px;
+      margin-top: 24px;
+
+      li {
+        padding-left: 16px;
+        color: rgb(247 247 255 / 58%);
+        font-size: 14px;
+        line-height: 1.35;
+
+        &::before {
+          content: '•';
+          font-size: 20px;
+          line-height: 1;
+        }
+      }
+    }
+  }
+
+  .ctaBanner {
+    display: none;
+  }
+
+  .pricing {
+    padding-top: 76px;
+  }
+
+  .providerGroups {
+    gap: 54px;
+    margin-top: 38px;
+  }
+
+  .providerGroup > h3 {
+    font-size: 27px;
+  }
+
+  .planGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .planCard {
+    min-height: 218px;
+    padding: 30px 20px 26px;
+    border-radius: 21px;
+    background: #252b40;
+
+    h4 {
+      font-size: clamp(24px, 6.5vw, 30px);
+    }
+  }
+
+  .planFeatured {
+    border-color: rgb(235 241 250 / 70%);
+    background:
+      radial-gradient(ellipse 65% 40% at 80% 0, rgb(111 28 185 / 72%), transparent 100%),
+      radial-gradient(ellipse 45% 38% at 0 48%, rgb(91 36 167 / 44%), transparent 100%),
+      #0b102b;
+    box-shadow: none;
+  }
+
+  .planPrices {
+    gap: 24px;
+    margin-top: 34px;
+  }
+
+  .planPrice strong {
+    font-size: clamp(24px, 7vw, 32px);
+    line-height: 1.15;
+  }
+
+  .planPrice span {
+    font-size: 14px;
+  }
+
+  .mobileOnlyPrice {
+    display: flex;
+  }
+
+  .buyButton {
+    position: static;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 34px;
+    border-radius: 14px;
+    font-size: 18px;
+    text-transform: none;
+    transform: none;
+  }
+
+  .contact {
+    padding-top: 150px;
+    padding-bottom: 34px;
+  }
+
+  .contactInner {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    gap: 26px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .contactInfo {
+    min-height: 0;
+  }
+
+  .contactMascot {
+    width: clamp(200px, 60vw, 300px);
+  }
+
+  .contactPanel {
+    width: 100%;
+    padding: 24px 12px;
+    border-radius: 18px;
+    background: #252b40;
+
+    :global(form[class]) {
+      gap: 10px;
+    }
+
+    :global(form input[class]) {
+      min-height: 52px;
+      border-radius: 16px;
+      background: $mobile-background;
+      font-size: 16px;
+    }
+
+    :global(form > label[class]) {
+      font-size: 12px;
+    }
+
+    :global(form > label[class] input) {
+      width: 16px;
+      height: 16px;
+    }
+
+    :global(form > button[class]) {
+      order: initial;
+      min-height: 54px;
+      margin-top: 8px;
+      border-radius: 14px;
+      font-size: 20px;
+    }
+
+    :global(form > label[class]) {
+      order: initial;
+    }
+  }
+
+  .contactHead {
+    margin-bottom: 28px;
+    text-align: center;
+
+    h2 {
+      font-size: 32px;
+    }
+
+    p {
+      margin-top: 8px;
+      font-size: 16px;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .container,
+  .header {
+    width: calc(100% - 28px);
+  }
+
+  .heroCopy h1 {
+    font-size: 28px;
+  }
+
+  .serviceCard {
+    padding-inline: 22px;
+  }
+
+  .planCard {
+    padding-inline: 16px;
+  }
+
+  .contactPanel {
+    padding-inline: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anchorNav a,
+  .primaryButton,
+  .buyButton {
+    transition: none;
+  }
+}
