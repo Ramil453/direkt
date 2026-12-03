@@ -4,7 +4,15 @@ import LeadFormFields from './LeadFormFields';
 type Benefit = {
   title: string;
   description: string;
-  icon?: 'check' | 'bag' | 'star';
+  icon?: 'check' | 'bag' | 'star' | 'clock' | 'leaf';
+};
+
+type BrandLogo = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  sizes?: string;
 };
 
 type Props = {
@@ -16,6 +24,11 @@ type Props = {
   mobileTitle: string;
   mobileLead: string;
   packageOptions: readonly string[];
+  mobileVariant?: 'tilda' | 'bitrix' | 'laravel' | 'home';
+  mobileIncludeEmail?: boolean;
+  mobileVerificationPlaceholder?: string;
+  compactFields?: boolean;
+  brandLogo?: BrandLogo;
 };
 
 function BenefitIcon({
@@ -50,6 +63,18 @@ function BenefitIcon({
         {icon === 'star' && (
           <path d="m8 2.5 1.6 3.3 3.6.5-2.6 2.5.6 3.6L8 10.7l-3.2 1.7.6-3.6L2.8 6.3l3.6-.5L8 2.5Z" />
         )}
+        {icon === 'clock' && (
+          <>
+            <circle cx="8" cy="8" r="5.5" />
+            <path d="M8 4.5V8l2.5 1.5" />
+          </>
+        )}
+        {icon === 'leaf' && (
+          <>
+            <path d="M13 3C7.2 3.2 4 5.3 4 9.1c0 2.2 1.5 3.9 3.6 3.9 3.2 0 5-3.5 5.4-10Z" />
+            <path d="M2.5 14c2.2-3 5.1-5.3 8.6-7" />
+          </>
+        )}
       </svg>
     </span>
   );
@@ -64,8 +89,19 @@ export default function LeadForm({
   mobileTitle,
   mobileLead,
   packageOptions,
+  mobileVariant = 'laravel',
+  mobileIncludeEmail = false,
+  mobileVerificationPlaceholder,
+  compactFields = false,
+  brandLogo,
 }: Props) {
   const isLaravel = variant === 'laravel';
+  const mark = brandLogo ?? {
+    src: '/images/bitrix/lead-mark.png',
+    alt: 'Direkt × U',
+    width: 320,
+    height: 160,
+  };
   const mascot = (
     <Image
       className={c.mascot}
@@ -90,11 +126,11 @@ export default function LeadForm({
         {mascot}
         <Image
           className={c.mark}
-          src="/images/bitrix/lead-mark.png"
-          alt="Direkt × U"
-          width={320}
-          height={160}
-          sizes={variant === 'bitrix' ? '110px' : undefined}
+          src={mark.src}
+          alt={mark.alt}
+          width={mark.width}
+          height={mark.height}
+          sizes={mark.sizes ?? (variant === 'bitrix' ? '110px' : undefined)}
         />
       </div>
     );
@@ -119,10 +155,20 @@ export default function LeadForm({
             {benefits.map((benefit) => (
               <li key={benefit.title} className={c.benefit}>
                 {isLaravel ? (
-                  <>
-                    <strong>{benefit.title}</strong>
-                    <span>{benefit.description}</span>
-                  </>
+                  benefit.icon ? (
+                    <>
+                      <BenefitIcon icon={benefit.icon} className={c.icon} />
+                      <div>
+                        <strong>{benefit.title}</strong>
+                        <span>{benefit.description}</span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <strong>{benefit.title}</strong>
+                      <span>{benefit.description}</span>
+                    </>
+                  )
                 ) : (
                   <>
                     {benefit.icon && <BenefitIcon icon={benefit.icon} className={c.icon} />}
@@ -145,6 +191,7 @@ export default function LeadForm({
             </div>
           )}
           <LeadFormFields
+            compact={compactFields}
             packageOptions={packageOptions}
             variant={variant}
             highlightPrivacy={!isLaravel}
@@ -162,7 +209,12 @@ export default function LeadForm({
             <div className={c.mobilePanel}>
               <h2>{mobileTitle}</h2>
               <p>{mobileLead}</p>
-              <LeadFormFields compact includeEmail={false} variant="laravel" />
+              <LeadFormFields
+                compact
+                includeEmail={mobileIncludeEmail}
+                variant={mobileVariant}
+                verificationPlaceholder={mobileVerificationPlaceholder}
+              />
             </div>
           </div>
         )}

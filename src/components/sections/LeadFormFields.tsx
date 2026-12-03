@@ -9,6 +9,7 @@ type Props = {
   compact?: boolean;
   includeEmail?: boolean;
   highlightPrivacy?: boolean;
+  verificationPlaceholder?: string;
 };
 
 export default function LeadFormFields({
@@ -17,6 +18,7 @@ export default function LeadFormFields({
   compact = false,
   includeEmail = true,
   highlightPrivacy = false,
+  verificationPlaceholder,
 }: Props) {
   const [feedback, setFeedback] = useState('');
   const id = useId();
@@ -75,6 +77,11 @@ export default function LeadFormFields({
             autoComplete="email"
             required
           />
+        </div>
+      )}
+      {compact && verificationPlaceholder && (
+        <div className={`${c.control} ${c.verificationPlaceholder}`} aria-hidden="true">
+          {verificationPlaceholder}
         </div>
       )}
       {!compact && (

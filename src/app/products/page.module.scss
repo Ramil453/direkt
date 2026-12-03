@@ -144,8 +144,7 @@
 
 .features,
 .extraFeatures,
-.steps,
-.extraSteps {
+.steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 30px;
@@ -160,8 +159,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.extraFeatures,
-.extraSteps {
+.extraFeatures {
   display: contents;
 }
 
@@ -207,14 +205,45 @@
 
 .steps {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+
+.stepReserve,
+.stepMeasure {
+  display: none;
+}
+
+.stepLayer,
+.stepSlot {
+  display: contents;
 }
 
 .step {
+  position: relative;
   min-height: 180px;
   padding: 25px 30px;
   border: 1px solid rgb(177 183 206 / 48%);
   border-radius: 12px;
   background: #22263f;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #0b1026 radial-gradient(ellipse at 75% 0, #24194c, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    content: '';
+  }
+
+  > * {
+    position: relative;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #b69bff;
+    outline-offset: 4px;
+  }
 
   span,
   h4 {
@@ -234,6 +263,106 @@
   }
 }
 
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stepReserve,
+  .stepLayer {
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+  }
+
+  .stepReserve {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .stepLayer {
+    height: 100%;
+    align-content: start;
+    container-type: size;
+  }
+
+  .stepSlot {
+    position: relative;
+    display: block;
+    min-width: 0;
+  }
+
+  .stepMeasure {
+    display: block;
+    visibility: hidden;
+  }
+
+  .step {
+    min-height: 0;
+
+    &:not(.stepMeasure) {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 100%;
+      transition: height 240ms ease;
+    }
+
+    &::before {
+      transition: opacity 240ms ease;
+    }
+
+    .stepDescription {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 240ms ease;
+
+      > div {
+        min-height: 0;
+        overflow: hidden;
+      }
+    }
+
+    p {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 240ms ease, visibility 0s linear 240ms;
+    }
+
+    &:hover,
+    &:focus-visible {
+      height: 100cqh;
+
+      &::before {
+        opacity: 1;
+      }
+
+      .stepDescription {
+        grid-template-rows: 1fr;
+      }
+
+      p {
+        visibility: visible;
+        opacity: 1;
+        transition: opacity 240ms ease;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step:not(.stepMeasure),
+  .step::before,
+  .step .stepDescription,
+  .step p,
+  .step:hover p,
+  .step:focus-visible p {
+    transition: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .header,
   .container {
@@ -242,6 +371,11 @@
 
   .features,
   .steps {
+    gap: 16px;
+  }
+
+  .stepReserve,
+  .stepLayer {
     gap: 16px;
   }
 
@@ -327,8 +461,7 @@
   .extraTags,
   .features,
   .extraFeatures,
-  .steps,
-  .extraSteps {
+  .steps {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;

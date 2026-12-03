@@ -126,16 +126,19 @@ function ProductSection({
       )}
       {product.steps && (
         <div className={styles.steps}>
-          {product.steps.slice(0, 2).map((step, stepIndex) => (
-            <Step key={step.title} step={step} index={stepIndex} />
-          ))}
-          <Expandable>
-            <div className={styles.extraSteps}>
-              {product.steps.slice(2).map((step, stepIndex) => (
-                <Step key={step.title} step={step} index={stepIndex + 2} />
-              ))}
-            </div>
-          </Expandable>
+          <div className={styles.stepReserve} aria-hidden="true">
+            {product.steps.map((step, stepIndex) => (
+              <StepMeasure key={step.title} step={step} index={stepIndex} expanded />
+            ))}
+          </div>
+          <div className={styles.stepLayer}>
+            {product.steps.map((step, stepIndex) => (
+              <div className={styles.stepSlot} key={step.title}>
+                <StepMeasure step={step} index={stepIndex} />
+                <Step step={step} index={stepIndex} />
+              </div>
+            ))}
+          </div>
         </div>
       )}
       <div className={styles.mobileLink}>
@@ -145,12 +148,24 @@ function ProductSection({
   );
 }
 
-function Step({ step, index }: { step: Feature; index: number }) {
+function StepMeasure({ step, index, expanded = false }: { step: Feature; index: number; expanded?: boolean }) {
   return (
-    <div className={styles.step}>
+    <div className={`${styles.step} ${styles.stepMeasure}`} aria-hidden="true">
       <span>{String(index + 1).padStart(2, '0')}</span>
       <h4>{step.title}</h4>
-      {step.description && <p>{step.description}</p>}
+      {expanded && <p>{step.description}</p>}
+    </div>
+  );
+}
+
+function Step({ step, index }: { step: Feature; index: number }) {
+  return (
+    <div className={styles.step} role="group" aria-label={step.title} tabIndex={0}>
+      <span>{String(index + 1).padStart(2, '0')}</span>
+      <h4>{step.title}</h4>
+      <div className={styles.stepDescription}>
+        <div><p>{step.description}</p></div>
+      </div>
     </div>
   );
 }

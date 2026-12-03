@@ -48,6 +48,14 @@
   }
 }
 
+.verificationPlaceholder {
+  display: flex;
+  align-items: center;
+  border-color: transparent;
+  color: rgb(247 247 255 / 54%);
+  font-size: 13px;
+}
+
 select.control {
   appearance: none;
   padding-right: 44px;
@@ -349,6 +357,14 @@ select.control {
   .home .control {
     min-height: 48px;
     font-size: 16px;
+  }
+
+  .home .verificationPlaceholder {
+    min-height: 36px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #090f1d;
+    font-size: 11px;
   }
 
   .home .submit {
