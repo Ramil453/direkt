@@ -112,10 +112,11 @@ export type CloudPlan = {
   name: string;
   description?: string;
   users?: string;
-  oldPrice?: string;
-  price?: string;
   features: readonly string[];
-};
+} & (
+  | { price: string; oldPrice: string; monthPrice: string }
+  | { price?: never; oldPrice?: never; monthPrice?: never }
+);
 
 export const cloudPlans: readonly CloudPlan[] = [
   {
@@ -123,19 +124,19 @@ export const cloudPlans: readonly CloudPlan[] = [
     features: ['5 ГБ', 'Совместная работа', 'Мессенджер', 'Задачи и Проекты', 'CRM', 'BitrixGPT', 'Онлайн-подпись', 'Диск', 'Доски', 'Контакт-центр', 'Сайты'],
   },
   {
-    name: 'Базовый', description: 'CRM для небольших отделов продаж', users: '5 пользователей', oldPrice: '2 490', price: '1 990',
+    name: 'Базовый', description: 'CRM для небольших отделов продаж', users: '5 пользователей', oldPrice: '2 490', price: '1 990', monthPrice: '2 490',
     features: ['24 ГБ', 'Бесплатный тариф', 'Интернет-магазин', 'Онлайн-запись', 'Поддержка'],
   },
   {
-    name: 'Стандартный', description: 'Для совместной работы всей компании или рабочих групп', users: '50 пользователей', oldPrice: '6 990', price: '5 590',
+    name: 'Стандартный', description: 'Для совместной работы всей компании или рабочих групп', users: '50 пользователей', oldPrice: '6 990', price: '5 590', monthPrice: '6 990',
     features: ['100 ГБ', 'Базовый тариф', 'Маркетинг', 'Документы Онлайн', 'КЭДО + Госключ', 'BI Конструктор', 'Администрирование'],
   },
   {
-    name: 'Профессиональный', description: 'Для максимальной автоматизации всех процессов в компании', users: '100 пользователей', oldPrice: '13 990', price: '11 190',
+    name: 'Профессиональный', description: 'Для максимальной автоматизации всех процессов в компании', users: '100 пользователей', oldPrice: '13 990', price: '11 190', monthPrice: '13 990',
     features: ['1 024 ГБ', 'Стандартный тариф', 'Сквозная аналитика', 'Автоматизация', 'HR: Компания'],
   },
   {
-    name: 'Энтерпрайз', users: '> 250 пользователей', oldPrice: '33 990', price: '27 190',
+    name: 'Энтерпрайз', users: '> 250 пользователей', oldPrice: '33 990', price: '27 190', monthPrice: '33 990',
     features: ['3 ТБ', 'Профессиональный тариф', 'Филиалы', 'Энтерпрайз-кластер', 'Энтерпрайз-пакет'],
   },
 ];

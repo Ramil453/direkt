@@ -88,9 +88,6 @@ export function CloudPricing() {
         <button type="button" aria-pressed={period === 'month'} onClick={() => setPeriod('month')}>на месяц</button>
         <button type="button" aria-pressed={period === 'year'} onClick={() => setPeriod('year')}>на год</button>
       </div>
-      {period === 'month' && (
-        <p className={styles.periodNote} role="status">Стоимость при оплате за месяц уточняйте у наших специалистов.</p>
-      )}
       <div className={styles.cloudGrid}>
         {cloudPlans.map((plan) => (
           <article className={`${styles.plan} ${styles.cloudPlan} ${plan.name === 'Стандартный' ? styles.featuredPlan : ''}`} key={plan.name}>
@@ -107,7 +104,7 @@ export function CloudPricing() {
                   <p className={styles.price}>{plan.price} ₽/мес.<span className={styles.discount}>-20%</span></p>
                   <p className={styles.priceNote}>за всех пользователей</p>
                 </>
-              ) : <p className={styles.monthPrice}>Уточнить стоимость</p>}
+              ) : <p className={styles.price}>{plan.monthPrice} ₽/мес.</p>}
             </div>
             <ul className={styles.planFeatures}>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
             <a className={`${styles.button} ${styles.planAction}`} href="#contacts">{plan.price ? 'Купить' : 'Создать'}</a>

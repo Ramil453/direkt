@@ -332,12 +332,6 @@ $purple: #903bff;
   }
 }
 
-.periodNote {
-  margin: 18px 0 0;
-  color: $muted;
-  font-size: 16px;
-}
-
 .cloudGrid,
 .marketGrid {
   display: grid;
@@ -386,6 +380,11 @@ $purple: #903bff;
 
   .planFeatures {
     order: 2;
+    grid-template-columns: minmax(0, 1fr);
+
+    li {
+      overflow-wrap: anywhere;
+    }
   }
 }
 
@@ -458,12 +457,6 @@ $purple: #903bff;
 
 .cloudPlan .priceNote {
   color: #35a9fc;
-}
-
-.monthPrice {
-  margin: 18px 0 0;
-  color: $muted;
-  font-size: 16px;
 }
 
 .enterpriseLink {

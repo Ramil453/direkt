@@ -1,0 +1,528 @@
+$background: #07111c;
+$mobile-background: #0a112b;
+$surface: #1d2731;
+$text: #f7f7ff;
+$muted: rgb(247 247 255 / 68%);
+$purple: #923cff;
+
+.page {
+  overflow: clip;
+  background: $background;
+  color: $text;
+}
+
+.container,
+.header {
+  width: calc(100% - clamp(40px, 6.25vw, 120px));
+  max-width: 1800px;
+  margin-inline: auto;
+}
+
+.page :is(a, button, input):focus-visible {
+  outline: 2px solid #b985ff;
+  outline-offset: 3px;
+}
+
+.header {
+  position: relative;
+  padding-top: 24px;
+
+  :global(header) { min-height: 48px; }
+}
+
+.headerTitle {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  color: $purple;
+  font-size: 22px;
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 20px 14px 0;
+  color: $muted;
+  font-size: 14px;
+
+  a { color: inherit; text-decoration: none; }
+}
+
+.hero {
+  margin-top: 82px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 87% 0, #241043, transparent 70%), linear-gradient(110deg, #090b19, #0b0d1e);
+}
+
+.heroMain {
+  position: relative;
+  min-height: 487px;
+  padding: 0 0 38px;
+
+  h1 {
+    max-width: 720px;
+    margin: 42px 0;
+    font-size: clamp(36px, 2.5vw, 48px);
+    line-height: 1.18;
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 7px 16px;
+  border: 1px solid $purple;
+  border-radius: 20px;
+  background: #211438;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.heroVisual {
+  position: absolute;
+  top: -10px;
+  left: 63%;
+  width: 300px;
+  aspect-ratio: 1;
+  border: 1px solid rgb(146 60 255 / 25%);
+  border-radius: 50%;
+
+  &::after {
+    position: absolute;
+    inset: 13%;
+    border: 1px solid rgb(146 60 255 / 40%);
+    border-radius: 50%;
+    content: '';
+  }
+}
+
+.button {
+  display: inline-flex;
+  min-width: 286px;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(105deg, #665cff, #0084c5);
+  color: #fff;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.anchorNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 22px 0 0;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+
+  a {
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 8%);
+    color: $text;
+    font-size: 14px;
+    text-decoration: none;
+  }
+}
+
+.label {
+  margin: 0;
+  color: $purple;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  margin: 18px 0 0;
+  font-size: clamp(32px, 2.8vw, 54px);
+  line-height: 1.15;
+}
+
+.about {
+  padding-top: 88px;
+  text-align: center;
+
+  p {
+    max-width: 920px;
+    margin: 20px auto 0;
+    color: $muted;
+    font-size: 23px;
+    line-height: 1.65;
+  }
+}
+
+.advantages,
+.uley,
+.process {
+  padding: 120px 20px 0;
+}
+
+.advantageGrid,
+.featureGrid,
+.moduleGrid,
+.desktopSteps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.advantageGrid {
+  max-width: 1434px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 60px;
+  margin: 50px auto 0;
+
+  > li {
+    min-height: 276px;
+    padding: 70px 26px 30px;
+    border: 1px solid rgb(247 247 255 / 85%);
+    border-radius: 12px;
+    background: $surface;
+  }
+
+  h3 { margin: 0 0 14px; font-size: 23px; line-height: 1.3; }
+  p { margin: 0; color: $muted; font-size: 17px; line-height: 1.55; }
+}
+
+.advantagesMore,
+.mobileExpand,
+.mobileSteps {
+  display: none;
+}
+
+.digit,
+.enterprise {
+  padding-top: 80px;
+}
+
+.portalIntro {
+  .portalLead {
+    max-width: 910px;
+    margin: 24px 0 38px;
+    color: $muted;
+    font-size: 23px;
+    line-height: 1.65;
+  }
+}
+
+.outlineButton {
+  min-height: 58px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  background: transparent;
+  text-transform: uppercase;
+}
+
+.digit .outlineButton { border-color: $purple; }
+
+.features {
+  margin-top: 76px;
+}
+
+.subheading {
+  margin: 0 0 28px;
+  font-size: 25px;
+  line-height: 1.25;
+}
+
+.featureGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 30px 60px;
+
+  > li {
+    min-height: 360px;
+    padding: 70px 26px 30px;
+    border: 1px solid rgb(247 247 255 / 85%);
+    border-radius: 12px;
+    background: $surface;
+  }
+
+  h4 { margin: 0 0 16px; font-size: 23px; line-height: 1.3; }
+  p { margin: 0; color: $muted; font-size: 17px; line-height: 1.55; }
+  h5 { margin: 22px 0 10px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / 15%); font-size: 13px; text-transform: uppercase; }
+  ul { display: grid; gap: 10px; margin: 0; padding: 0 0 0 20px; font-size: 14px; line-height: 1.5; list-style: none; }
+}
+
+.uley .featureGrid,
+.enterprise .featureGrid {
+  max-width: 1434px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.uley .features > .subheading,
+.uleyPricing > .subheading {
+  max-width: 1434px;
+  text-align: center;
+}
+
+.uley .featureGrid > li { min-height: 400px; }
+
+.digitPricing { margin-top: 55px; }
+
+.priceTitle {
+  margin: 0 0 55px;
+  font-size: clamp(30px, 2.5vw, 48px);
+}
+
+.digitPriceGrid {
+  display: grid;
+  max-width: 1540px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 60px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    min-height: 184px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 12px;
+    background: #16212b;
+    text-align: center;
+  }
+
+  strong { font-size: 32px; }
+  span, small { color: $muted; font-size: 13px; }
+  p { order: 2; margin: 14px 0 0; color: #b353ff; font-size: 20px; font-weight: 700; }
+  small { margin-top: 24px; text-transform: uppercase; }
+}
+
+.digitPriceGrid .highlight {
+  border-color: $purple;
+  background: #301c60;
+  box-shadow: 0 0 25px rgb(146 60 255 / 25%);
+}
+
+.banner {
+  display: flex;
+  min-height: 440px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 110px;
+  padding: 45px 40px;
+  border: 1px solid rgb(146 60 255 / 45%);
+  border-radius: 40px;
+  background: #171635;
+
+  h3 { margin: 0 0 15px; font-size: 24px; }
+  p { max-width: 530px; margin: 0; color: $muted; font-size: 22px; line-height: 1.6; }
+}
+
+.bannerAction {
+  display: grid;
+  width: 260px;
+  gap: 24px;
+  justify-items: center;
+
+  img { width: 210px; height: auto; }
+  .button { width: 100%; min-width: 0; text-transform: uppercase; }
+}
+
+.uley { padding-top: 40px; }
+.uley .features { margin-top: 40px; }
+.uleyPricing,
+.mobileDetails { margin-top: 48px; }
+
+.moduleGrid {
+  max-width: 1434px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 60px;
+
+  > li {
+    min-height: 300px;
+    padding: 24px 26px;
+    border: 1px solid rgb(247 247 255 / 85%);
+    border-radius: 12px;
+    background: $surface;
+  }
+
+  h4 { margin: 0 0 12px; font-size: 23px; line-height: 1.3; }
+  small { display: block; color: $muted; font-size: 13px; }
+  strong { display: block; margin-top: 12px; font-size: 28px; }
+  p { margin: 18px 0 0; color: $muted; font-size: 17px; line-height: 1.55; }
+  ul { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; font-size: 14px; list-style: none; }
+}
+
+.enterprise .features { margin-top: 52px; }
+.enterpriseGrid > li { min-height: 220px; }
+
+.process { padding-top: 80px; }
+
+.desktopSteps {
+  max-width: 1340px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 72px;
+  margin-top: 50px;
+
+  li { min-height: 230px; padding: 28px 20px; border: 1px solid rgb(255 255 255 / 15%); border-radius: 12px; background: #111c25; }
+  span { display: grid; width: 40px; height: 40px; margin: 0 auto 16px; place-items: center; border-radius: 50%; background: $purple; font-weight: 700; }
+  h3 { margin: 0; font-size: 20px; }
+  p { margin: 4px 0 0; color: $muted; font-size: 15px; line-height: 1.55; }
+}
+
+.contact { padding-top: 90px; padding-bottom: 90px; }
+.contactInner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 550px); align-items: center; gap: 60px; padding: 44px 60px; border-radius: 40px; background: $surface; }
+.contactInfo { display: grid; min-width: 0; place-items: center; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hidden { display: none; }
+.contactMascot { display: block; width: clamp(210px, 24vw, 450px); height: auto; }
+.contactPanel {
+  min-width: 0;
+  :global(form[class]) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  :global(form > div[class] > label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :global(form input[class]) { min-height: 55px; border: 0; border-radius: 12px; background: $background; font-size: 16px; }
+  :global(form input[class]::placeholder) { color: rgb(247 247 255 / 82%); opacity: 1; }
+  :global(form > label[class]) { color: rgb(247 247 255 / 76%); font-size: 14px; }
+  :global(form > button[class]) { min-height: 55px; margin-top: 12px; border-radius: 12px; font-size: 20px; }
+}
+.contactHead { margin-bottom: 25px; h2 { margin: 0; font-size: 36px; } p { margin: 10px 0 0; color: $muted; font-size: 16px; } }
+
+@media (max-width: 1300px) {
+  .advantageGrid, .uley .featureGrid, .enterprise .featureGrid, .moduleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+  .featureGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+  .digitPriceGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .desktopSteps { gap: 25px; }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .featureGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .desktopSteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .page { background: $mobile-background; }
+  .container, .header { width: calc(100% - 20px); }
+  .top { background: linear-gradient(180deg, #35156a, #17113e 55%, $mobile-background); }
+  .header {
+    padding-top: 40px;
+    :global(header) { min-height: 44px; }
+    :global(header > a) { width: 26px; height: 38px; overflow: hidden; }
+    :global(header > a img) { width: 168px; max-width: none; height: auto; }
+  }
+  .headerTitle { top: 50px; font-size: 16px; }
+  .breadcrumbs { gap: 20px; margin: 4px 14px 0; font-size: 14px; }
+  .hero { margin-top: 36px; border-radius: 0; background: transparent; }
+  .heroMain {
+    min-height: 0;
+    padding: 0;
+    h1 { margin: 0 0 30px; font-size: clamp(27px, 7.2vw, 34px); line-height: 1.2; }
+    .button { width: 100%; }
+  }
+  .eyebrow, .heroVisual, .desktopBreak, .anchorNav, .advantages > .label, .portalIntro > .label, .process > .label, .banner, .desktopSteps { display: none; }
+  .button { min-width: 0; min-height: 55px; font-size: 19px; font-weight: 500; text-transform: none; }
+  .about, .advantages { width: calc(100% - 80px); }
+  .about {
+    padding-top: 90px;
+    text-align: left;
+    .label { color: $text; font-size: 28px; letter-spacing: 0; text-transform: none; }
+    p { margin: 28px 0 0; color: $text; font-size: 16px; line-height: 1.3; }
+    p + p { margin-top: 0; }
+  }
+  .advantages { padding: 34px 0 0; }
+  .sectionTitle { margin: 0; font-size: clamp(27px, 7vw, 32px); line-height: 1.2; }
+  .advantageGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 32px;
+    > li { min-height: 0; padding: 32px clamp(35px, 16vw, 64px); border-radius: 20px; background: $background; }
+    h3 { margin-bottom: 20px; font-size: 16px; }
+    p { color: $text; font-size: 16px; line-height: 1.25; }
+  }
+  .advantagesMore { display: flex; width: 100%; margin-top: 20px; }
+  .digit { display: flex; flex-direction: column; padding-top: 36px; }
+  .digit > .features { order: 0; width: calc(100% - 60px); margin: 0 auto; }
+  .digit > .portalIntro { order: 1; width: calc(100% - 60px); margin: 48px auto 0; }
+  .digitPricing { order: 2; margin-top: 90px; }
+  .portalIntro {
+    .portalLead { margin: 30px 0 24px; color: $text; font-size: 16px; line-height: 1.3; }
+    .button { width: 100%; }
+  }
+  .outlineButton { border: 0; background: linear-gradient(105deg, #665cff, #0084c5); }
+  .features { margin-top: 24px; }
+  .subheading, .priceTitle { margin: 0 0 32px; font-size: 28px; line-height: 1.2; }
+  .featureGrid, .uley .featureGrid, .enterprise .featureGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    > li { min-height: 0; padding: 18px 15px; border-radius: 20px; background: $background; }
+    h4 { margin-bottom: 20px; font-size: 16px; }
+    p, ul { color: $text; font-size: 16px; line-height: 1.25; }
+    .extraCard { display: none; }
+    &.expanded .extraCard { display: block; }
+  }
+  .mobileExpand { display: flex; width: 100%; margin-top: 20px; }
+  .digitPriceGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    li { min-height: 175px; padding: 25px 12px; border-color: rgb(247 247 255 / 70%); border-radius: 20px; background: #1d253c; }
+    strong { font-size: 28px; }
+    span, small { font-size: 14px; }
+    p { order: 0; margin: 30px 0 0; color: $text; font-size: 28px; }
+    small { margin-top: 4px; text-transform: none; }
+  }
+  .digitPriceGrid .highlight, .moduleGrid .highlight { background: radial-gradient(ellipse at 90% 0, rgb(145 48 255 / 70%), transparent 50%), $mobile-background; }
+  .uley, .enterprise { padding: 60px 0 0; }
+  .uley .features > .subheading, .enterprise .features > .subheading { font-size: 20px; text-align: left; }
+  .uleyPricing { margin-top: 60px; }
+  .uleyPricing > .subheading { text-align: left; }
+  .moduleGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    > li { display: flex; min-height: 175px; flex-direction: column; align-items: center; justify-content: center; padding: 25px 15px; border-color: rgb(247 247 255 / 70%); border-radius: 20px; background: #1d253c; text-align: center; }
+    h4 { margin: 0; font-size: 28px; line-height: 1.2; }
+    strong { margin-top: 35px; font-size: 28px; }
+    small, p, ul { display: none; }
+  }
+  .expandedModules .moduleGrid {
+    small { display: block; margin-top: 12px; }
+    p { display: block; }
+    ul { display: grid; }
+  }
+  .enterpriseGrid small { display: block; margin-top: 12px; }
+  .enterprise .features { margin-top: 24px; }
+  .mobileDetails { margin-top: 0; }
+  .mobileDetailsContent { display: none; }
+  .mobileDetails.expanded .mobileDetailsContent { display: block; margin-top: 30px; }
+  .process { padding: 60px 10px 0; }
+  .mobileSteps { display: block; }
+  .stepButtons {
+    display: grid;
+    gap: 30px;
+    margin-top: 30px;
+    button { display: grid; gap: 14px; justify-items: center; padding: 0; border: 0; background: transparent; color: $text; cursor: pointer; font: inherit; font-size: 18px; }
+    span { display: grid; width: 100px; height: 100px; place-items: center; border: 1px solid $text; border-radius: 50%; background: #1d253c; }
+    button[aria-pressed='true'] span { border-color: $purple; box-shadow: 0 0 0 6px rgb(146 60 255 / 15%); }
+  }
+  .stepDetail {
+    margin-top: 35px;
+    padding: 36px;
+    border: 1px solid rgb(247 247 255 / 70%);
+    border-radius: 20px;
+    background: #1d253c;
+    h3 { margin: 0 0 22px; font-size: 23px; }
+    p { margin: 0; font-size: 16px; line-height: 1.35; }
+  }
+  .contact { padding-top: 100px; padding-bottom: 50px; }
+  .contactInner { display: flex; flex-direction: column; gap: 30px; padding: 0; background: transparent; }
+  .contactMascot { width: clamp(200px, 60vw, 300px); }
+  .contactPanel { width: 100%; padding: 24px 12px; border-radius: 18px; background: #1d253c; }
+  .contactHead { text-align: center; h2 { font-size: 32px; } }
+}
