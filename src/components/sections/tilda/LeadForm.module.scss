@@ -78,14 +78,6 @@
   margin-top: clamp(20px, 2.6vw, 36px);
 }
 
-.panel {
-  min-width: 0;
-  padding: clamp(14px, 1.6vw, 24px);
-  border: 1px solid rgb(255 255 255 / 70%);
-  border-radius: 12px;
-  background: #161a33;
-}
-
 @media (max-width: 900px) {
   .inner {
     grid-template-columns: minmax(0, 1fr);
@@ -149,4 +141,5 @@
     border-radius: 24px;
     background: $surface;
   }
+
 }

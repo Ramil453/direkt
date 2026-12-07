@@ -1,10 +1,3 @@
-export type DirectionLink = {
-  label: string;
-  /** Без href пункт рендерится как неактивная подпись: страницы пока нет */
-  href?: string;
-  active?: boolean;
-};
-
 export type Tier = { title: string; description: string; featured?: boolean };
 
 export type AppBlock = { title: string; description: string };

@@ -5,11 +5,12 @@ import c from './LeadFormFields.module.scss';
 
 type Props = {
   packageOptions?: readonly string[];
-  variant: 'tilda' | 'bitrix' | 'laravel' | 'home';
+  variant: 'tilda' | 'tildaService' | 'bitrix' | 'laravel' | 'home';
   compact?: boolean;
   includeEmail?: boolean;
   highlightPrivacy?: boolean;
   verificationPlaceholder?: string;
+  standardAppearance?: boolean;
 };
 
 export default function LeadFormFields({
@@ -19,57 +20,68 @@ export default function LeadFormFields({
   includeEmail = true,
   highlightPrivacy = false,
   verificationPlaceholder,
+  standardAppearance = false,
 }: Props) {
   const [feedback, setFeedback] = useState('');
   const id = useId();
+  const classes = c;
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setFeedback('Отправка заявок пока не подключена. Данные не отправлялись.');
+    setFeedback('Отправка заявок пока не настроена. Данные не отправлялись.');
   }
 
   return (
     <form
-      className={`${c.form} ${c[variant] ?? ''}`}
+      className={[c.form, c[variant], standardAppearance && c.standardFull].filter(Boolean).join(' ')}
       onSubmit={submit}
       onChange={() => setFeedback('')}
     >
-      <div className={c.field}>
-        <label className={c.label} htmlFor={`${id}-name`}>
+      <div className={classes.field}>
+        <label className={classes.label} htmlFor={`${id}-name`}>
           Имя
         </label>
         <input
-          className={c.control}
+          className={classes.control}
           id={`${id}-name`}
           name="name"
           type="text"
           placeholder={compact ? 'Имя' : 'Алексей'}
           autoComplete="name"
+          minLength={2}
           required
         />
       </div>
-      <div className={c.field}>
-        <label className={c.label} htmlFor={`${id}-phone`}>
+      <div className={classes.field}>
+        <label className={classes.label} htmlFor={`${id}-phone`}>
           Телефон
         </label>
         <input
-          className={c.control}
+          className={classes.control}
           id={`${id}-phone`}
           name="phone"
           type="tel"
           inputMode="tel"
           placeholder={compact ? 'Телефон' : '+7 (___) ___-__-__'}
           autoComplete="tel"
+          onInput={(event) => {
+            const digitCount = event.currentTarget.value.replace(/\D/g, '').length;
+            event.currentTarget.setCustomValidity(
+              digitCount >= 10 && digitCount <= 15
+                ? ''
+                : 'Введите телефон, содержащий от 10 до 15 цифр.',
+            );
+          }}
           required
         />
       </div>
       {includeEmail && (
-        <div className={`${c.field ?? ''} ${c.wide ?? ''}`}>
-          <label className={c.label} htmlFor={`${id}-email`}>
+        <div className={`${classes.field ?? ''} ${classes.wide ?? ''}`}>
+          <label className={classes.label} htmlFor={`${id}-email`}>
             {compact ? 'Электронная почта' : 'Email'}
           </label>
           <input
-            className={c.control}
+            className={classes.control}
             id={`${id}-email`}
             name="email"
             type="email"
@@ -80,15 +92,23 @@ export default function LeadFormFields({
         </div>
       )}
       {compact && verificationPlaceholder && (
-        <div className={`${c.control} ${c.verificationPlaceholder}`} aria-hidden="true">
+        <div
+          className={`${classes.control} ${classes.verificationPlaceholder}`}
+          aria-hidden="true"
+        >
           {verificationPlaceholder}
         </div>
       )}
       {!compact && (
         <>
-          <div className={`${c.field} ${c.wide}`}>
+          <div className={`${classes.field} ${classes.wide}`}>
             <label htmlFor={`${id}-package`}>Пакет</label>
-            <select className={c.control} id={`${id}-package`} name="package" defaultValue="">
+            <select
+              className={classes.control}
+              id={`${id}-package`}
+              name="package"
+              defaultValue=""
+            >
               <option value="">Выберите пакет (необязательно)</option>
               {packageOptions.map((option) => (
                 <option key={option} value={option}>
@@ -97,10 +117,10 @@ export default function LeadFormFields({
               ))}
             </select>
           </div>
-          <div className={`${c.field} ${c.wide}`}>
+          <div className={`${classes.field} ${classes.wide}`}>
             <label htmlFor={`${id}-message`}>О проекте</label>
             <textarea
-              className={`${c.control ?? ''} ${c.textarea ?? ''}`}
+              className={`${classes.control ?? ''} ${classes.textarea ?? ''}`}
               id={`${id}-message`}
               name="message"
               rows={3}
@@ -109,7 +129,7 @@ export default function LeadFormFields({
           </div>
         </>
       )}
-      <label className={`${c.consent} ${c.wide ?? ''}`}>
+      <label className={`${classes.consent} ${classes.wide ?? ''}`}>
         <input type="checkbox" name="personalDataConsent" required />
         <span>
           {compact ? (
@@ -118,7 +138,7 @@ export default function LeadFormFields({
             <>
               Согласен с{' '}
               {highlightPrivacy ? (
-                <span className={c.link}>политикой конфиденциальности</span>
+                <span className={classes.link}>политикой конфиденциальности</span>
               ) : (
                 'политикой конфиденциальности'
               )}{' '}
@@ -127,11 +147,15 @@ export default function LeadFormFields({
           )}
         </span>
       </label>
-      <button className={`${c.submit} ${c.wide ?? ''}`} type="submit">
+      <button className={`${classes.submit} ${classes.wide ?? ''}`} type="submit">
         Поехали!
       </button>
       {feedback && (
-        <p className={`${c.feedback} ${c.wide ?? ''}`} role="status" aria-live="polite">
+        <p
+          className={`${classes.feedback} ${classes.wide ?? ''}`}
+          role="status"
+          aria-live="polite"
+        >
           {feedback}
         </p>
       )}

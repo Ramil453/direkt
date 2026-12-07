@@ -119,3 +119,99 @@
   .logoCell:nth-child(15) { order: 12; }
   .logoCell:nth-child(16) { order: 6; }
 }
+
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+  > .moreGrid {
+    min-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s linear 0.6s, margin-top 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .logoCell {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.moreOpen {
+  grid-template-rows: 1fr;
+
+  > .moreGrid {
+    margin-top: clamp(28px, 4vw, 54px);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .logoCell {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.toggle {
+  display: block;
+  margin: clamp(28px, 4vw, 48px) auto 0;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  svg {
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.toggleOpen svg {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 900px) {
+  .moreOpen > .moreGrid {
+    margin-top: 34px;
+  }
+}
+
+@media (max-width: 620px) {
+  .moreOpen > .moreGrid {
+    margin-top: 24px;
+  }
+
+  .moreGrid .logoCell {
+    min-height: 26px;
+  }
+
+  .toggle {
+    margin-top: 24px;
+
+    svg {
+      width: 28px;
+      height: 20px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more,
+  .more > .moreGrid,
+  .more .logoCell,
+  .toggle svg {
+    transition-duration: 0.01ms;
+    transition-delay: 0s !important;
+  }
+}

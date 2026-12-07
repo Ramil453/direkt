@@ -1,10 +1,3 @@
-export type NavItem = {
-  label: string;
-  /** Без href страницы пока нет — пункт выводится как подпись */
-  href?: string;
-  active?: boolean;
-};
-
 export type Tier = { title: string; description: string; featured?: boolean };
 
 export type NumberedCard = { number: string; title: string; description: string };

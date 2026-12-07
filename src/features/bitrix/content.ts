@@ -1,26 +1,11 @@
 import type {
   Benefit,
   Competency,
-  NavItem,
   NumberedCard,
   Pack,
   Review,
   Tier,
 } from './types';
-
-export const directions: NavItem[] = [
-  { label: 'Web', active: true },
-  { label: 'Art' },
-  { label: 'System' },
-];
-
-export const technologies: NavItem[] = [
-  { label: 'Tilda', href: '/web/tilda' },
-  { label: '1С-Битрикс', href: '/web/bitrix', active: true },
-  { label: 'Laravel', href: '/web/Laravel' },
-  { label: 'PWA', href: '/web/pwa' },
-  { label: 'APK', href: '/web/apk' },
-];
 
 export const intro = {
   title: 'От задачи бизнеса до готовой системы',

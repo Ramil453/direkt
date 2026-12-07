@@ -6,6 +6,7 @@ export default function LeadForm() {
   return (
     <SharedLeadForm
       variant="tilda"
+      standardAppearance
       classes={styles}
       title="Расскажите о вашем проекте"
       lead="Заполните форму – свяжемся в течение одного рабочего дня и предложим решение под ваши задачи."

@@ -6,10 +6,10 @@ import { useEffect, useId, useRef, useState } from 'react';
 import styles from './SiteMenu.module.scss';
 
 const navigation = [
-  { label: 'Направления', href: '/#directions' },
-  { label: 'Работы', href: '/#works' },
+  { label: 'Направления', href: '/directions' },
+  { label: 'Работы', href: '/works' },
   { label: 'Продукты', href: '/products' },
-  { label: 'Блог', href: '/#blog' },
+  { label: 'Блог', href: '/blog' },
   { label: 'О нас', href: '/about' },
   { label: 'Контакты', href: '/contact' },
 ] as const;

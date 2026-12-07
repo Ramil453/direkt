@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 import styles from './Clients.module.scss';
 
@@ -20,7 +23,28 @@ const clients = [
   { file: 'amocrm.svg', name: 'amoCRM', width: 279, height: 54 },
 ];
 
+const moreClients = [
+  { file: 'taif-nk.png', name: 'ТАИФ-НК АЗС', width: 1118, height: 66 },
+  { file: 'ivf-rt.png', name: 'ИВФ РТ', width: 838, height: 191 },
+  { file: 'kazan-digital-week.png', name: 'Kazan Digital Week', width: 567, height: 191 },
+  { file: 'kazan-airport.png', name: 'Kazan International Airport', width: 433, height: 295 },
+  { file: 'geomix.png', name: 'ГЕОМИКС', width: 740, height: 155 },
+  { file: 'magnit-market.png', name: 'Магнит Маркет', width: 612, height: 215 },
+  { file: 'ascr.png', name: 'АСЦР', width: 211, height: 309 },
+  { file: 'rt-engineering.png', name: 'РТ Инжиниринг', width: 468, height: 191 },
+  { file: 'sochi-airport.png', name: 'Международный аэропорт Сочи', width: 530, height: 240 },
+  { file: 'rest.png', name: '.рест', width: 612, height: 166 },
+  { file: 'fnl.png', name: 'ФНЛ', width: 690, height: 183 },
+  { file: 'rubin.png', name: 'Рубин Казань', width: 213, height: 293 },
+  { file: 'maravia.png', name: 'Maravia', width: 740, height: 146 },
+  { file: 'cheeseria.png', name: 'Cheeseria', width: 413, height: 244 },
+  { file: 'kamala-theatre.png', name: 'Театр Камала', width: 471, height: 264 },
+  { file: 'krasnodar-airport.png', name: 'Международный аэропорт Краснодар', width: 710, height: 190 },
+];
+
 export default function Clients() {
+  const [expanded, setExpanded] = useState(false);
+
   return (
     <section className={styles.clients} aria-labelledby="clients-title">
       <div className={styles.inner}>
@@ -40,6 +64,41 @@ export default function Clients() {
             </li>
           ))}
         </ul>
+        <div
+          className={`${styles.more} ${expanded ? styles.moreOpen : ''}`}
+          id="clients-more"
+          inert={!expanded}
+        >
+          <ul className={`${styles.grid} ${styles.moreGrid}`}>
+            {moreClients.map((client, index) => (
+              <li
+                className={styles.logoCell}
+                key={client.file}
+                style={{ transitionDelay: expanded ? `${index * 35}ms` : '0ms' }}
+              >
+                <Image
+                  src={`/images/clients/more/${client.file}`}
+                  alt={client.name}
+                  width={client.width}
+                  height={client.height}
+                  sizes="(max-width: 620px) 22vw, (max-width: 900px) 26vw, 18vw"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <button
+          type="button"
+          className={`${styles.toggle} ${expanded ? styles.toggleOpen : ''}`}
+          aria-expanded={expanded}
+          aria-controls="clients-more"
+          aria-label={expanded ? 'Свернуть список партнёров' : 'Показать больше партнёров'}
+          onClick={() => setExpanded((value) => !value)}
+        >
+          <svg viewBox="0 0 40 28" width="40" height="28" fill="none" aria-hidden="true">
+            <path d="M3 3l17 10L37 3M3 15l17 10 17-10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </div>
     </section>
   );

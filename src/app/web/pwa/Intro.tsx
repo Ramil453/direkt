@@ -1,4 +1,5 @@
 import SiteHeader from '@/components/layout/SiteHeader';
+import DirectionNavigation from '@/components/sections/DirectionNavigation';
 import { scenarios, tiers } from './content';
 import styles from './page.module.scss';
 
@@ -9,23 +10,7 @@ export default function Intro() {
         <div className={styles.header}>
           <SiteHeader />
         </div>
-        <nav className={styles.nav} id="directions" aria-label="Направления">
-          <p>Направления</p>
-          <div>
-            <span className={styles.active}>Web</span>
-            <span>Art</span>
-            <span>System</span>
-          </div>
-          <div>
-            <a href="/web/tilda">Tilda</a>
-            <a href="/web/bitrix">1С-Битрикс</a>
-            <a href="/web/Laravel">Laravel</a>
-            <a href="/web/pwa" className={styles.active} aria-current="page">
-              PWA
-            </a>
-            <a href="/web/apk">APK</a>
-          </div>
-        </nav>
+        <DirectionNavigation />
       </div>
       <section className={styles.intro} aria-labelledby="pwa-title">
         <div className={styles.container}>

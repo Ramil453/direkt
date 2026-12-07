@@ -1,11 +1,12 @@
 @use './shared' as *;
 
 .section {
-  margin-top: clamp(32px, 4.4vw, 64px);
   padding-top: clamp(18px, 2.4vw, 32px);
   border-top: 1px solid rgb(255 255 255 / 14%);
   background: $page-bg;
   color: #f7f7ff;
+  margin-bottom: clamp(-40px, -4.4vw, -64px);
+  padding-bottom: clamp(32px, 4.4vw, 64px);
 }
 
 .inner {

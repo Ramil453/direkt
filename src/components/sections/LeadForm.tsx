@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import LeadFormFields from './LeadFormFields';
+import styles from './LeadForm.module.scss';
 
 type Benefit = {
   title: string;
@@ -29,6 +30,7 @@ type Props = {
   mobileVerificationPlaceholder?: string;
   compactFields?: boolean;
   brandLogo?: BrandLogo;
+  standardAppearance?: boolean;
 };
 
 function BenefitIcon({
@@ -94,6 +96,7 @@ export default function LeadForm({
   mobileVerificationPlaceholder,
   compactFields = false,
   brandLogo,
+  standardAppearance = false,
 }: Props) {
   const isLaravel = variant === 'laravel';
   const mark = brandLogo ?? {
@@ -142,7 +145,7 @@ export default function LeadForm({
       aria-label={isLaravel ? 'Старт проекта' : undefined}
       aria-labelledby={isLaravel ? undefined : 'lead-title'}
     >
-      <div className={c.inner}>
+      <div className={[c.inner, standardAppearance && styles.standardGrid].filter(Boolean).join(' ')}>
         <div className={c.info}>
           <h2
             className={[c.title, c.desktopOnly].filter(Boolean).join(' ')}
@@ -183,7 +186,7 @@ export default function LeadForm({
           </ul>
           {brand}
         </div>
-        <div className={c.panel}>
+        <div className={[c.panel, standardAppearance && styles.standardPanel].filter(Boolean).join(' ')}>
           {!isLaravel && (
             <div className={c.mobileHead}>
               <h2>{mobileTitle}</h2>
@@ -193,8 +196,9 @@ export default function LeadForm({
           <LeadFormFields
             compact={compactFields}
             packageOptions={packageOptions}
-            variant={variant}
+            variant={standardAppearance && variant === 'tilda' ? 'tildaService' : variant}
             highlightPrivacy={!isLaravel}
+            standardAppearance={standardAppearance}
           />
         </div>
         {isLaravel && (
@@ -206,7 +210,7 @@ export default function LeadForm({
               height={455}
               alt=""
             />
-            <div className={c.mobilePanel}>
+            <div className={[c.mobilePanel, standardAppearance && styles.standardMobilePanel].filter(Boolean).join(' ')}>
               <h2>{mobileTitle}</h2>
               <p>{mobileLead}</p>
               <LeadFormFields

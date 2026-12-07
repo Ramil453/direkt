@@ -6,6 +6,7 @@ export default function LeadForm() {
   return (
     <SharedLeadForm
       variant="laravel"
+      standardAppearance
       classes={{
         section: styles.contact,
         inner: `${styles.container} ${styles.contactGrid}`,
@@ -18,7 +19,6 @@ export default function LeadForm() {
         panel: styles.desktopForm,
         mobileForm: styles.mobileForm,
         mobileMascot: styles.mobileMascot,
-        mobilePanel: styles.mobilePanel,
       }}
       title="Расскажите о вашем проекте"
       lead="Заполните форму — свяжемся в течение одного рабочего дня и предложим решение под ваши задачи."

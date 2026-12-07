@@ -6,6 +6,7 @@ export default function LeadForm() {
   return (
     <SharedLeadForm
       variant="bitrix"
+      standardAppearance
       classes={styles}
       title={lead.title}
       lead={lead.text}

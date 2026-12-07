@@ -3,7 +3,7 @@
   --color-text: #f7f7ff;
   --color-accent: #925bff;
 
-  --font-base: 'Arial', 'Helvetica Neue', sans-serif;
+  --font-base: var(--font-geologica), 'Arial', 'Helvetica Neue', sans-serif;
 
   --container-width: 1280px;
   --container-padding: clamp(16px, 4vw, 40px);

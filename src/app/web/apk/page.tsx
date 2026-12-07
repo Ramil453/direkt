@@ -101,6 +101,7 @@ export default function ApkPage() {
       </div>
       <LeadForm
         variant="laravel"
+        standardAppearance
         classes={{
           section: styles.contact,
           inner: `${styles.container} ${styles.contactGrid}`,

@@ -31,7 +31,7 @@ export default function SystemLanding() {
         <div className={styles.header}><SiteHeader /></div>
         <nav className={styles.navigation} aria-label="Направления">
           <p>Направления</p>
-          <div><Link href="/web">Web</Link><Link href="/#directions">Art</Link><Link href="/system" aria-current="page">System</Link></div>
+          <div><Link href="/web">Web</Link><Link href="/art">Art</Link><Link href="/system" aria-current="page">System</Link></div>
         </nav>
       </div>
       <section className={`${styles.container} ${styles.hero}`}>
@@ -93,7 +93,7 @@ export default function SystemLanding() {
         <ShowreelButton />
         <p>Смотрите кейсы и процесс работы в деле</p>
       </section>
-      <LeadForm variant="laravel" classes={{
+      <LeadForm variant="laravel" standardAppearance classes={{
         section: shared.contact, inner: `${shared.container} ${shared.contactGrid}`,
         info: shared.contactInfo, title: shared.contactTitle, benefits: shared.benefits,
         brand: shared.contactBrand, mascot: shared.contactMascot, mark: shared.contactMark,

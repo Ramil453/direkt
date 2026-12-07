@@ -19,6 +19,7 @@ export default function WebPage() {
       <Process />
       <LeadForm
         variant="laravel"
+        standardAppearance
         classes={{
           section: styles.contact, inner: `${styles.container} ${styles.contactGrid}`,
           info: styles.contactInfo, title: styles.contactTitle, benefits: styles.benefits,

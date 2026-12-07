@@ -1,6 +1,6 @@
 import SiteHeader from '@/components/layout/SiteHeader';
+import DirectionNavigation from '@/components/sections/DirectionNavigation';
 import { appTypes, intro, tiers } from '@/features/bitrix/content';
-import DirectionsNav from './DirectionsNav';
 import styles from './Intro.module.scss';
 
 export default function Intro() {
@@ -10,7 +10,7 @@ export default function Intro() {
         <div className={styles.headerWrap}>
           <SiteHeader />
         </div>
-        <DirectionsNav />
+        <DirectionNavigation />
       </div>
 
       <section className={styles.intro} aria-labelledby="bitrix-title">

@@ -19,7 +19,7 @@ export function Intro() {
       <div className={styles.header}><SiteHeader /></div>
       <nav className={styles.directions} aria-label="Направления">
         <p>Направления</p>
-        <div><a href="/web" aria-current="page">Web</a><Link href="/#directions">Art</Link><Link href="/#directions">System</Link></div>
+        <div><a href="/web" aria-current="page">Web</a><Link href="/art">Art</Link><Link href="/system">System</Link></div>
       </nav>
       <div className={`${styles.container} ${styles.heroGrid}`}>
         <div className={styles.heroText}>

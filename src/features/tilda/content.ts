@@ -2,7 +2,6 @@ import type {
   AppBlock,
   Benefit,
   ComparisonRow,
-  DirectionLink,
   NumberedCard,
   Pack,
   PartnerBadge,
@@ -10,20 +9,6 @@ import type {
   Stage,
   Tier,
 } from './types';
-
-export const directions: DirectionLink[] = [
-  { label: 'Web', active: true },
-  { label: 'Art' },
-  { label: 'System' },
-];
-
-export const technologies: DirectionLink[] = [
-  { label: 'Tilda', href: '/web/tilda', active: true },
-  { label: '1С-Битрикс', href: '/web/bitrix' },
-  { label: 'Laravel', href: '/web/Laravel' },
-  { label: 'PWA', href: '/web/pwa' },
-  { label: 'APK', href: '/web/apk' },
-];
 
 export const tiers: Tier[] = [
   {

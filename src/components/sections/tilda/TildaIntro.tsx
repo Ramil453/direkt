@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import SiteHeader from '@/components/layout/SiteHeader';
-import DirectionsNav from './DirectionsNav';
-import { apps, directions, mobileCopy, technologies, tiers } from '@/features/tilda/content';
+import DirectionNavigation from '@/components/sections/DirectionNavigation';
+import { apps, mobileCopy, tiers } from '@/features/tilda/content';
 import styles from './TildaIntro.module.scss';
 
 export default function TildaIntro() {
@@ -20,7 +20,7 @@ export default function TildaIntro() {
         <div className={styles.headerWrap}>
           <SiteHeader />
         </div>
-        <DirectionsNav directions={directions} technologies={technologies} />
+        <DirectionNavigation />
       </div>
 
       <section className={styles.intro} aria-labelledby="tilda-title">

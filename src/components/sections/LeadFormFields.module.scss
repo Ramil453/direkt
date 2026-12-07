@@ -155,7 +155,7 @@ select.control {
   }
 }
 
-.laravel {
+@mixin system-full-fields {
   .field {
     font-size: clamp(13px, 0.95vw, 18px);
   }
@@ -183,6 +183,20 @@ select.control {
     &:focus-visible {
       filter: brightness(1.15);
       transform: none;
+    }
+  }
+}
+
+.laravel {
+  @include system-full-fields;
+}
+
+@media (min-width: 761px) {
+  .standardFull.standardFull {
+    @include system-full-fields;
+
+    .link {
+      color: inherit;
     }
   }
 }
@@ -323,6 +337,65 @@ select.control {
     }
   }
 
+  .tildaService {
+    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .field label {
+      font-size: clamp(13px, 1vw, 15px);
+    }
+
+    .control {
+      min-height: 52px;
+      padding-inline: 14px;
+      border-radius: 16px;
+      font-size: 15px;
+    }
+
+    select.control {
+      padding-right: 40px;
+      background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
+    }
+
+    .textarea {
+      min-height: 96px;
+      padding-block: 12px;
+    }
+
+    .submit {
+      min-height: 54px;
+      border-radius: 16px;
+      font-size: clamp(18px, 1.6vw, 24px);
+    }
+
+    .consent {
+      align-items: center;
+      font-size: 16px;
+
+      input {
+        width: 22px;
+        height: 22px;
+        appearance: none;
+        border: 2px solid #805cff;
+        border-radius: 50%;
+        background: transparent;
+
+        &:checked {
+          background: radial-gradient(circle, #805cff 45%, transparent 50%);
+        }
+
+        &:focus-visible {
+          outline: 2px solid #b7a5ff;
+          outline-offset: 2px;
+        }
+      }
+    }
+
+    .feedback {
+      font-size: 13px;
+    }
+  }
+
   .laravel .field label {
     position: absolute;
     width: 1px;
@@ -350,6 +423,14 @@ select.control {
 @media (max-width: 560px) {
   .tilda {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tildaService {
+    grid-template-columns: minmax(0, 1fr);
+
+    .control {
+      font-size: 16px;
+    }
   }
 }
 

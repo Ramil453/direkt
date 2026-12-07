@@ -1,0 +1,39 @@
+@media (min-width: 761px) {
+  div.standardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 80px;
+  }
+
+  div.standardPanel {
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid #9aa3b0;
+    border-radius: 14px;
+    background: #111823;
+  }
+}
+
+@media (max-width: 760px) {
+  div.standardMobilePanel {
+    padding: 25px 20px;
+    border-radius: 12px;
+    background: #202a35;
+
+    h2 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    > p {
+      max-width: 25ch;
+      margin: 10px auto 20px;
+      font-size: 16px;
+      line-height: normal;
+      text-align: center;
+    }
+  }
+}
