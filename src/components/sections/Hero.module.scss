@@ -237,15 +237,16 @@
   }
 
   .scrollMark {
-    top: -82px;
+    top: -55px;
     bottom: auto;
     display: grid;
-    width: 36px;
-    height: 62px;
+    width: 30px;
+    height: 52px;
     place-items: start center;
     border: 2px solid #fff;
     border-radius: 20px;
     transform: translateX(-50%);
+    
 
     &::before {
       width: 5px;

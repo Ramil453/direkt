@@ -27,7 +27,6 @@
   align-items: end;
 }
 
-.page .principles li:first-child,
 .page .scenarios li:first-child {
   background: radial-gradient(ellipse at 100% 100%, rgb(88 45 170 / 80%), transparent 70%), #0a0d24;
 }
@@ -68,8 +67,7 @@
     order: initial;
   }
 
-  .page .scenarios li:first-child,
-  .page .principles li:first-child {
+  .page .scenarios li:first-child {
     background: #05101a;
   }
 

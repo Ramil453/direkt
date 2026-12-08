@@ -22,6 +22,7 @@ export default function LaravelPage() {
 
       <Principles
         title="Принципы разработки"
+        appearance="laravel"
         items={principles.map((item, index) => ({
           number: String(index + 1).padStart(2, '0'),
           title: item.title,
@@ -31,7 +32,6 @@ export default function LaravelPage() {
           section: styles.section,
           inner: styles.container,
           title: `${styles.heading} ${styles.principlesHeading}`,
-          grid: styles.principles,
         }}
       />
 

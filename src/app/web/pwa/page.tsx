@@ -21,12 +21,12 @@ export default function PwaPage() {
       <Intro />
       <Principles
         title="Принципы:"
+        appearance="pwa"
         items={principles}
         classes={{
           section: styles.section,
           inner: styles.container,
           title: styles.heading,
-          grid: styles.principles,
         }}
       />
       <Overview />

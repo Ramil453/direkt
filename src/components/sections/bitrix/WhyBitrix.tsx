@@ -10,6 +10,7 @@ export default function WhyBitrix() {
       lead={why.lead}
       items={whyCards}
       classes={styles}
+      appearance="bitrix"
     />
   );
 }

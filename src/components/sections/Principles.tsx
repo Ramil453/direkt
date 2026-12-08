@@ -1,3 +1,5 @@
+import styles from './Principles.module.scss';
+
 type Card = {
   number: string;
   title: string;
@@ -10,6 +12,7 @@ type Props = {
   lead?: string;
   items: readonly Card[];
   classes: Record<string, string>;
+  appearance: 'tilda' | 'bitrix' | 'laravel' | 'pwa' | 'apk';
 };
 
 export default function Principles({
@@ -18,6 +21,7 @@ export default function Principles({
   lead,
   items,
   classes,
+  appearance,
 }: Props) {
   return (
     <section className={classes.section} aria-labelledby={headingId}>
@@ -26,16 +30,24 @@ export default function Principles({
           {title}
         </h2>
         {lead && <p className={classes.lead}>{lead}</p>}
-        <ol className={classes.grid}>
+        <ol className={[styles.grid, styles[appearance], classes.grid].filter(Boolean).join(' ')}>
           {items.map((item, index) => (
             <li
               key={item.number}
-              className={[classes.card, index === 0 && classes.active].filter(Boolean).join(' ')}
+              className={[styles.card, classes.card, index === 0 && classes.active]
+                .filter(Boolean)
+                .join(' ')}
             >
-              <span className={classes.number}>{item.number}</span>
+              <span className={[styles.number, classes.number].filter(Boolean).join(' ')}>
+                {item.number}
+              </span>
               <div className={classes.body}>
-                <h3 className={classes.cardTitle}>{item.title}</h3>
-                <p className={classes.text}>{item.description}</p>
+                <h3 className={[styles.cardTitle, classes.cardTitle].filter(Boolean).join(' ')}>
+                  {item.title}
+                </h3>
+                <p className={[styles.text, classes.text].filter(Boolean).join(' ')}>
+                  {item.description}
+                </p>
               </div>
             </li>
           ))}

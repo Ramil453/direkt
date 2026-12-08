@@ -24,12 +24,12 @@ export default function ApkPage() {
       <Intro />
       <Principles
         title="Принципы:"
+        appearance="apk"
         items={principles}
         classes={{
           section: styles.section,
           inner: styles.container,
           title: styles.heading,
-          grid: `${styles.principles} ${apk.principles}`,
         }}
       />
       <Overview />

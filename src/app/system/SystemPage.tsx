@@ -37,9 +37,9 @@ export default function SystemPage({
   return (
     <div className={shared.page}>
       <SystemIntro directions={directions} active={active} mobileLabel={mobileLabel} />
-      <Principles title="Принципы внедрения:" items={principles} classes={{
+      <Principles title="Принципы внедрения:" appearance="pwa" items={principles} classes={{
         section: shared.section, inner: shared.container, title: shared.heading,
-        grid: `${shared.principles} ${styles.principles}`,
+        grid: styles.principles,
       }} />
       <SystemOverview />
       <Stages stages={stages.map((title) => ({ title }))} plain
